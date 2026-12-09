@@ -45,7 +45,8 @@ clients.json         クライアントの一覧（過去に接続したクラ�
 sessions/<ID>/       受信して復元中のログ（作業領域。自動で片付く）
 errors/              コンポーネント内で起きたエラーの記録（調査用）
 collected/20261207_143512_192-168-1-25/
-    error.json       エラー情報（Last errors、Call chain、メソッド名、行番号、式など）
+    error.json       エラー情報（Last errors、Call chain、メソッド名、行番号、式など）と、クライアントの情報・環境
+                     （OS・CPU・メモリ・ネットワーク・ボリューム、4Dの動作状況、言語、タイムゾーン、画面など。client.env）
     meta.json        マシン名・IP・ユーザー・受信日時・回収したファイルの一覧
     diagnostic/      診断ログ
     debug/           デバッグログ

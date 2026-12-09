@@ -1,5 +1,6 @@
 //%attributes = {"invisible":true}
-// 文字列を読み取り専用のウィンドウで表示する（インストール結果や error.json の表示用）
+// 文字列を読み取り専用のウィンドウ（モーダル）で表示する（インストール結果や状態の表示用）
+// 管理画面のエラー内容は ELC_Admin_ShowError がモードレスのウィンドウで表示する
 #DECLARE($title : Text; $text : Text)
 
 var $form : Object

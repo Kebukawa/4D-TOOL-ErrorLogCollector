@@ -1,5 +1,5 @@
 //%attributes = {"invisible":true}
-// このクライアントの情報（ユーザー、マシン、4Dのバージョンなど）を返す
+// このクライアントの情報（ユーザー、マシン、4Dのバージョン、環境など）を返す
 #DECLARE() -> $info : Object
 
 var $build : Integer
@@ -16,3 +16,4 @@ $info.build:=$build
 $info.hostCompiled:=Is compiled mode(*)
 $info.structure:=Structure file(*)
 $info.componentVersion:=ELC_Version
+$info.env:=ELC_ClientEnv
