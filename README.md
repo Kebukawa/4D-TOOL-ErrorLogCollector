@@ -131,6 +131,26 @@ collected/20261207_143512_192-168-1-25/
 
 開発のルールとリリースの手順は [DEVELOPMENT.md](DEVELOPMENT.md) にまとめています。
 
+### AI の使用について
+
+このコンポーネントは、生成 AI を使って作成しています。
+
+This component was developed with the assistance of generative AI (Claude Opus 5.5 by Anthropic).
+
+| 項目 | 内容 |
+|---|---|
+| AI | Claude（Anthropic） |
+| モデル | Claude Opus 5.5（モデル ID: `claude-opus-5-5`） |
+| 使用した環境 | Claude アプリ（エージェント機能。ファイルの作成・編集を AI が直接行う） |
+| 参照した 4D 用の知識 | Agent Skills for 4D（https://github.com/miyako/skills）。4D のコマンドの確認には、同リポジトリ v0.1.11 の検索ツール（4D 21 R5 ベータ版のドキュメントにもとづく）を、フォームの検証にはスキーマ検証ツールを使用 |
+| 作成時期 | 2026年12月（バージョン 0.2.1 の時点の情報） |
+
+- **AI が行ったこと**: 仕様の検討、コード（メソッド・フォーム）、スクリプト、ドキュメントの作成
+- **人が行ったこと**: 仕様の決定、レビュー、4D（20.8）での動作確認と構文チェック
+- AI は 4D を実行できないため、構文チェックと動作確認は人が 4D で行っています。
+
+使用するモデルは今後変わることがあります。各バージョンの作成に使ったモデルは、`CHANGELOG.md` に記録します。
+
 ## ライセンス
 
 MIT License（`LICENSE` を参照）
