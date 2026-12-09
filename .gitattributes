@@ -1,0 +1,22 @@
+# 改行コードをそろえる（Mac と Windows で差分が全行に出ないように）
+* text=auto
+
+# 4D のソースと設定
+*.4dm text
+*.4DForm text
+*.4DProject text
+*.4DCatalog text
+*.json text
+*.md text
+
+# スクリプト
+*.sh text eol=lf
+*.bat text eol=crlf
+
+# バイナリ
+*.png binary
+*.jpg binary
+*.svg text
+*.4DZ binary
+*.4DD binary
+*.zip binary

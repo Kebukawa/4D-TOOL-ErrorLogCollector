@@ -1,0 +1,258 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 560,
+	"windowMinHeight": 574,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onActivate"
+	],
+	"windowTitle": "テスト用ダイアログ",
+	"destination": "detailScreen",
+	"menuBar": "Menu Bar #1",
+	"colorScheme": "light",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"tIntro": {
+					"type": "text",
+					"text": "ログ収集コンポーネントのテスト用ダイアログです。",
+					"left": 20,
+					"top": 16,
+					"width": 520,
+					"height": 17
+				},
+				"tState": {
+					"type": "input",
+					"dataSource": "Form.state",
+					"left": 20,
+					"top": 38,
+					"width": 520,
+					"height": 20,
+					"enterable": false,
+					"multiline": "no",
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontWeight": "bold"
+				},
+				"tInstall": {
+					"type": "text",
+					"text": "インストール",
+					"left": 20,
+					"top": 70,
+					"width": 520,
+					"height": 17,
+					"fontWeight": "bold"
+				},
+				"bInstall": {
+					"type": "button",
+					"text": "インストール（ELC_Install）",
+					"left": 20,
+					"top": 92,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bInstall.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
+				"bUninstall": {
+					"type": "button",
+					"text": "アンインストール（ELC_Uninstall）",
+					"left": 20,
+					"top": 92,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bUninstall.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
+				"tTools": {
+					"type": "text",
+					"text": "確認",
+					"left": 20,
+					"top": 132,
+					"width": 520,
+					"height": 17,
+					"fontWeight": "bold"
+				},
+				"bAdmin": {
+					"type": "button",
+					"text": "ログ収集コンポーネントの管理画面を表示（ELC_OpenAdmin）",
+					"left": 20,
+					"top": 154,
+					"width": 520,
+					"height": 52,
+					"method": "ObjectMethods/bAdmin.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
+				"bShowLogs": {
+					"type": "button",
+					"text": "このクライアントのLogsフォルダを表示（SHOW ON DISK）",
+					"left": 20,
+					"top": 212,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bShowLogs.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
+				"bStatus": {
+					"type": "button",
+					"text": "このクライアントの状態を表示（ELC_ShowStatus）",
+					"left": 20,
+					"top": 244,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bStatus.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
+				"tErrors": {
+					"type": "text",
+					"text": "エラーを起こす（ダイアログで「中断」か「続行」を選ぶ）",
+					"left": 20,
+					"top": 284,
+					"width": 520,
+					"height": 17,
+					"fontWeight": "bold"
+				},
+				"bUndefined": {
+					"type": "button",
+					"text": "未定義のインタープロセス変数を参照する（TEST_UndefinedIPVar）",
+					"left": 20,
+					"top": 306,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bUndefined.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
+				"bUndefinedProc": {
+					"type": "button",
+					"text": "同じエラーを別のプロセスで起こす（TEST_UndefinedIPVarProc）",
+					"left": 20,
+					"top": 338,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bUndefinedProc.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
+				"bBurst": {
+					"type": "button",
+					"text": "同じエラーを3回続けて起こす（TEST_UndefinedIPVarBurst）",
+					"left": 20,
+					"top": 370,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bBurst.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
+				"bFormula": {
+					"type": "button",
+					"text": "文法の誤った式を実行する（TEST_SyntaxErrorFormula）",
+					"left": 20,
+					"top": 402,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bFormula.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
+				"bUnknown": {
+					"type": "button",
+					"text": "存在しないメソッドを呼ぶ（TEST_UnknownMethod）",
+					"left": 20,
+					"top": 434,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bUnknown.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
+				"bLocal": {
+					"type": "button",
+					"text": "ローカルのエラー処理の中でエラー（回収されないのが正しい）",
+					"left": 20,
+					"top": 466,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bLocal.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
+				"tOther": {
+					"type": "text",
+					"text": "その他",
+					"left": 20,
+					"top": 506,
+					"width": 520,
+					"height": 17,
+					"fontWeight": "bold"
+				},
+				"bDebugLog": {
+					"type": "button",
+					"text": "デバッグログを大量に出す（TEST_MakeDebugLog）",
+					"left": 20,
+					"top": 528,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bDebugLog.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				}
+			}
+		}
+	]
+}

@@ -1,1 +1,68 @@
+# ---------------------------------------------------------------
+# 非表示ファイルは原則として入れない（必要なものだけ例外にする）
+# ---------------------------------------------------------------
+.*
+!.gitignore
+!.gitattributes
+!.github/
 
+# ---------------------------------------------------------------
+# macOS
+# ---------------------------------------------------------------
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.DocumentRevisions-V100
+Icon?
+
+# ---------------------------------------------------------------
+# Windows
+# ---------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ---------------------------------------------------------------
+# 4D（データ、ログ、4D が作るファイル）
+# ---------------------------------------------------------------
+[dD][aA][tT][aA]/
+Logs/
+DerivedData/
+Libraries/
+userPreferences.*/
+**/Project/Trash/
+*.4DIndx
+*.journal
+*.Match
+
+# 4D が実行時に Project フォルダの中に作るファイル（どの階層の Project でも）
+**/Project/dependencies-lock.json
+**/Project/inuse.json
+**/Project/preferences.4DPreferences
+**/Project/php/
+
+# ---------------------------------------------------------------
+# テスト用の対象データベース（ELCTestHost）の実行時のファイル
+# ---------------------------------------------------------------
+# （ELCTestHost/Components はコミットする。利用者がすぐに動作を確かめられるように）
+# サーバー側に回収されたデータ（マシン名・IP・ユーザー名・ログの中身を含む）
+/ELCTestHost/ErrorLogCollector/
+# 4D が作る空の Resources フォルダや設定
+/ELCTestHost/Resources/
+/ELCTestHost/Settings/
+
+# コンポーネントを4Dで直接開いたときに作られるもの
+/ErrorLogCollector.4dbase/Resources/
+/ErrorLogCollector.4dbase/Settings/
+
+# ---------------------------------------------------------------
+# リリース用の ZIP（Scripts/make-release-zip で作る）
+# ---------------------------------------------------------------
+/build/
+*.zip

@@ -1,0 +1,53 @@
+# AGENTS.md
+
+このリポジトリで作業するエージェント向けの指示です。仕様と手順の詳細は README.md を参照してください。
+
+## 4D のコードを書くとき
+
+- 4D 用の Agent Skills（https://github.com/miyako/skills の `4d-skills`）を使うこと。
+  - コマンドや構文の確認: `4dlang`（4d-language-classic / 4d-language-oop）
+  - フォーム: `4dform`（スキーマ検証、check_object_methods.py などのチェック）
+  - メソッドの属性: `4dmethods`、プロジェクトの構成: `4dproject`
+- コードは **4D 20.x で動く書き方** にする。20 R 以降の機能（`Session info`、form class、`{}`/`[]` リテラル、`Try`、三項演算子、宣言と同時の代入など）は使わない。
+- コマンドの番号（`:Cxxx`）は推測で書かない。
+
+## 用語
+
+- **ログ収集コンポーネント**（ErrorLogCollector、略称 ELC）: このリポジトリのコンポーネント。
+- **対象データベース**: ログ収集コンポーネントを組み込むデータベース。4D のメソッドでシンタックスエラーなどを起こしていて、エラーはサーバー側ではなくリモート接続されたクライアント側で発生している。
+- **テスト用の対象データベース**: `ELCTestHost`。
+
+## 方針（決定事項）
+
+- 対象は 4D 20.x と 21.x。コンポーネントは **コンパイルせず、ソースのまま** 配布する。
+- **自動アップデートはしない**。管理画面での更新の通知もしない。
+- コンポーネントは **Web にアクセスしない**。
+- 対象データベースにインストールするのは **ログ収集機能だけ**（`ELC_HostErrorHandler` と On Startup のブロック）。管理機能はコンポーネントに収録し、対象データベースからコンポーネントの公開メソッド `ELC_OpenAdmin` を実行して使う。
+- コンポーネントの編集は 4D 20.x で行う。コマンドは番号付き（トークン付き）で保存する方針。
+- 終了時には何もしない（終了に時間をかけない）。起動時の処理には時間がかかってもよい。
+- 回収は間引かない（重複は許容、欠損は不可）。
+
+## 機能と主なメソッド
+
+- **インストール機能**: `ELC_Install`、`ELC_Uninstall`、`ELC_StripBlock`、`ELC_IsInstalled`
+- **管理機能（画面あり）**: `ELC_OpenAdmin`、`ELC_AdminProcess`、`ELC_Admin_*`、フォーム `ELC_Admin`、サーバー側の `ELC_Srv_Admin*`
+- **ログ収集機能**:
+  - クライアント側: `ELC_Start`、`ELC_Client_Startup`、`ELC_OnHostError`、`ELC_ShowErrorDialog`（フォーム `ELC_ErrorDialog`）、`ELC_Ticker`、`ELC_W_*`、`ELC_Ship*`、`ELC_Debug*`
+  - サーバー側（「サーバー上で実行」）: `ELC_Srv_Hello`、`ELC_Srv_Poll`、`ELC_Srv_Sizes`、`ELC_Srv_PutChunk`、`ELC_Srv_FileDigest`、`ELC_Srv_RegisterError`、`ELC_Srv_Snapshot`、`ELC_Srv_PendingNeeded`、`ELC_Srv_Finalize`、`ELC_S_*`
+- **共通部品**: `ELC_ErrReset` などのエラー処理、`ELC_Now` などの小さな関数、`ELC_ShowText`（フォーム `ELC_TextView`）、`ELC_Status` / `ELC_ShowStatus`
+
+対象データベースから呼ばれる公開メソッド（`ELC_Start`、`ELC_OnHostError`）の名前と引数は変えないこと。インストール済みの対象データベースのコードが、これらを呼んでいるため。
+
+## 実装上の注意
+
+- 型付きの Object 変数は、Null でも `Value type` が `Is object` を返す。Null かどうかは `=Null` で判定する。
+- JSON に日時を書くときは ISO 形式を使わない（`JSON Parse` が日付型に変換するため）。`ELC_Now` の形式（`yyyy/MM/dd HH:mm:ss`）を使う。
+- コンポーネント内のエラーは `ELC_ComponentErr` が黙って記録する。サーバー側では `ErrorLogCollector/errors/` にも書き出す。
+
+## テスト用の対象データベース（ELCTestHost）
+
+- 起動時にテスト用ダイアログ（フォーム `TEST_Panel`）を表示する。
+- ボタン: インストール／アンインストール（`ELC_IsInstalled` で切り替え）、Logs フォルダの表示（`SHOW ON DISK`）、管理画面の表示（`ELC_OpenAdmin`）、エラーを起こすメソッドの呼び出し。
+- リポジトリには **インストール前の状態** で保存する。`ELC_HostErrorHandler.4dm` や On Startup のブロックをコミットしないこと。
+- `ELCTestHost/Components/ErrorLogCollector.4dbase` にコンポーネントのコピーを置き、**コミットする**（利用者がすぐに動作を確かめられるように）。4D 20.x でも 21.x でも、このコピーが読み込まれる。
+- コンポーネントのソースを直したら、`Scripts/copy-to-testhost` でコピーをそろえ、ソースとコピーを一緒にコミットすること。

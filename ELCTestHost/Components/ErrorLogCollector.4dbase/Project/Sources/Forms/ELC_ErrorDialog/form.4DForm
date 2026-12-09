@@ -1,0 +1,124 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 560,
+	"windowMinHeight": 380,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"events": [
+		"onLoad",
+		"onUnload"
+	],
+	"windowTitle": "エラー",
+	"destination": "detailScreen",
+	"colorScheme": "light",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"tSummary": {
+					"type": "input",
+					"dataSource": "Form.summary",
+					"left": 20,
+					"top": 16,
+					"width": 520,
+					"height": 40,
+					"enterable": false,
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"scrollbarVertical": "hidden",
+					"borderStyle": "none",
+					"fill": "transparent",
+					"fontWeight": "bold"
+				},
+				"tDetailsLabel": {
+					"type": "text",
+					"text": "詳細",
+					"left": 20,
+					"top": 62,
+					"width": 200,
+					"height": 17
+				},
+				"inDetails": {
+					"type": "input",
+					"dataSource": "Form.details",
+					"left": 20,
+					"top": 82,
+					"width": 520,
+					"height": 220,
+					"enterable": false,
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"scrollbarVertical": "automatic"
+				},
+				"tNote": {
+					"type": "input",
+					"dataSource": "Form.note",
+					"left": 20,
+					"top": 308,
+					"width": 520,
+					"height": 20,
+					"enterable": false,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"borderStyle": "none",
+					"fill": "transparent"
+				},
+				"bCopy": {
+					"type": "button",
+					"text": "詳細をコピー",
+					"left": 20,
+					"top": 338,
+					"width": 130,
+					"height": 24,
+					"method": "ObjectMethods/bCopy.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false
+				},
+				"bContinue": {
+					"type": "button",
+					"text": "続行",
+					"left": 300,
+					"top": 338,
+					"width": 110,
+					"height": 24,
+					"method": "ObjectMethods/bContinue.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false
+				},
+				"bAbort": {
+					"type": "button",
+					"text": "中断",
+					"left": 430,
+					"top": 338,
+					"width": 110,
+					"height": 24,
+					"method": "ObjectMethods/bAbort.4dm",
+					"events": [
+						"onClick"
+					],
+					"defaultButton": true,
+					"focusable": false
+				}
+			},
+			"entryOrder": [
+				"bAbort",
+				"bContinue",
+				"bCopy",
+				"inDetails"
+			]
+		}
+	]
+}

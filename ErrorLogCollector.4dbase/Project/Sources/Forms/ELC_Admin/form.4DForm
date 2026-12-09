@@ -1,0 +1,564 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "variable",
+	"windowSizingY": "variable",
+	"windowMinWidth": 980,
+	"windowMinHeight": 660,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onTimer"
+	],
+	"windowTitle": "ログ収集管理画面",
+	"destination": "detailScreen",
+	"colorScheme": "light",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"tTitle": {
+					"type": "text",
+					"text": "ログ収集管理画面",
+					"left": 20,
+					"top": 14,
+					"width": 400,
+					"height": 20,
+					"fontWeight": "bold"
+				},
+				"tClients": {
+					"type": "text",
+					"text": "クライアント（過去に接続したクライアントを含む。最後のセッションが新しい順）",
+					"left": 20,
+					"top": 44,
+					"width": 400,
+					"height": 17
+				},
+				"lbClients": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.clients",
+					"currentItemSource": "Form.curClient",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"left": 20,
+					"top": 64,
+					"width": 940,
+					"height": 200,
+					"rowHeight": "22px",
+					"verticalAlign": "middle",
+					"sizingX": "grow",
+					"method": "ObjectMethods/lbClients.4dm",
+					"events": [
+						"onSelectionChange"
+					],
+					"columns": [
+						{
+							"name": "cMachine",
+							"dataSource": "This.machineName",
+							"width": 140,
+							"minWidth": 70,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cMachine",
+								"text": "マシン名"
+							}
+						},
+						{
+							"name": "cIP",
+							"dataSource": "This.ip",
+							"width": 110,
+							"minWidth": 55,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cIP",
+								"text": "IPアドレス"
+							}
+						},
+						{
+							"name": "cUser",
+							"dataSource": "This.userName",
+							"width": 90,
+							"minWidth": 45,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cUser",
+								"text": "ユーザー"
+							}
+						},
+						{
+							"name": "cTarget",
+							"dataSource": "This.targetLabel",
+							"width": 75,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cTarget",
+								"text": "デバッグ対象"
+							}
+						},
+						{
+							"name": "cDebug",
+							"dataSource": "This.debugLabel",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cDebug",
+								"text": "記録中"
+							}
+						},
+						{
+							"name": "cCount",
+							"dataSource": "This.errorCount",
+							"width": 65,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cCount",
+								"text": "エラー件数"
+							},
+							"textAlign": "right"
+						},
+						{
+							"name": "cLastError",
+							"dataSource": "This.lastErrorAt",
+							"width": 135,
+							"minWidth": 67,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cLastError",
+								"text": "最後のエラー"
+							}
+						},
+						{
+							"name": "cSessionStart",
+							"dataSource": "This.sessionStartLabel",
+							"width": 125,
+							"minWidth": 62,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cSessionStart",
+								"text": "セッション開始"
+							}
+						},
+						{
+							"name": "cSessionEnd",
+							"dataSource": "This.sessionEndLabel",
+							"width": 125,
+							"minWidth": 62,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cSessionEnd",
+								"text": "セッション終了"
+							}
+						}
+					]
+				},
+				"bAddTarget": {
+					"type": "button",
+					"text": "デバッグ対象にする",
+					"left": 20,
+					"top": 272,
+					"width": 150,
+					"height": 24,
+					"method": "ObjectMethods/bAddTarget.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false
+				},
+				"bRemoveNow": {
+					"type": "button",
+					"text": "対象から外す（すぐ停止）",
+					"left": 178,
+					"top": 272,
+					"width": 190,
+					"height": 24,
+					"method": "ObjectMethods/bRemoveNow.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false
+				},
+				"bRemoveNext": {
+					"type": "button",
+					"text": "対象から外す（次回起動から）",
+					"left": 376,
+					"top": 272,
+					"width": 210,
+					"height": 24,
+					"method": "ObjectMethods/bRemoveNext.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false
+				},
+				"bForget": {
+					"type": "button",
+					"text": "一覧から削除",
+					"left": 594,
+					"top": 272,
+					"width": 120,
+					"height": 24,
+					"method": "ObjectMethods/bForget.4dm",
+					"events": [
+						"onClick"
+					],
+					"focusable": false
+				},
+				"bRefresh": {
+					"type": "button",
+					"text": "再読み込み",
+					"left": 850,
+					"top": 272,
+					"width": 110,
+					"height": 24,
+					"method": "ObjectMethods/bRefresh.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingX": "move",
+					"focusable": false
+				},
+				"tCollected": {
+					"type": "text",
+					"text": "回収したエラー",
+					"left": 20,
+					"top": 312,
+					"width": 400,
+					"height": 17
+				},
+				"lbCollected": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.collected",
+					"currentItemSource": "Form.curCollected",
+					"selectedItemsSource": "Form.selCollected",
+					"selectionMode": "multiple",
+					"resizingMode": "legacy",
+					"left": 20,
+					"top": 332,
+					"width": 940,
+					"height": 200,
+					"rowHeight": "22px",
+					"verticalAlign": "middle",
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"method": "ObjectMethods/lbCollected.4dm",
+					"events": [
+						"onSelectionChange",
+						"onDoubleClick"
+					],
+					"columns": [
+						{
+							"name": "cFolder",
+							"dataSource": "This.folder",
+							"width": 215,
+							"minWidth": 107,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cFolder",
+								"text": "回収フォルダ"
+							}
+						},
+						{
+							"name": "cCMachine",
+							"dataSource": "This.machineName",
+							"width": 140,
+							"minWidth": 70,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cCMachine",
+								"text": "マシン名"
+							}
+						},
+						{
+							"name": "cCIP",
+							"dataSource": "This.ip",
+							"width": 110,
+							"minWidth": 55,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cCIP",
+								"text": "IPアドレス"
+							}
+						},
+						{
+							"name": "cReceived",
+							"dataSource": "This.receivedAt",
+							"width": 140,
+							"minWidth": 70,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cReceived",
+								"text": "受信日時"
+							}
+						},
+						{
+							"name": "cLog",
+							"dataSource": "This.logLabel",
+							"width": 65,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cLog",
+								"text": "ログ"
+							}
+						},
+						{
+							"name": "cMethod",
+							"dataSource": "This.errorMethod",
+							"width": 120,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cMethod",
+								"text": "メソッド"
+							}
+						},
+						{
+							"name": "cMessage",
+							"dataSource": "This.message",
+							"width": 125,
+							"minWidth": 62,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_cMessage",
+								"text": "エラー内容"
+							}
+						}
+					]
+				},
+				"bShowError": {
+					"type": "button",
+					"text": "エラー内容を表示",
+					"left": 20,
+					"top": 540,
+					"width": 140,
+					"height": 24,
+					"method": "ObjectMethods/bShowError.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move",
+					"focusable": false
+				},
+				"bDownload": {
+					"type": "button",
+					"text": "ZIPでダウンロード",
+					"left": 168,
+					"top": 540,
+					"width": 150,
+					"height": 24,
+					"method": "ObjectMethods/bDownload.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move",
+					"focusable": false
+				},
+				"bDelete": {
+					"type": "button",
+					"text": "削除",
+					"left": 326,
+					"top": 540,
+					"width": 90,
+					"height": 24,
+					"method": "ObjectMethods/bDelete.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move",
+					"focusable": false
+				},
+				"bClean": {
+					"type": "button",
+					"text": "不要な受信データを整理",
+					"left": 424,
+					"top": 540,
+					"width": 190,
+					"height": 24,
+					"method": "ObjectMethods/bClean.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move",
+					"focusable": false
+				},
+				"bShowLogs": {
+					"type": "button",
+					"text": "このクライアントのLogsフォルダを表示",
+					"left": 622,
+					"top": 540,
+					"width": 220,
+					"height": 24,
+					"method": "ObjectMethods/bShowLogs.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingY": "move",
+					"tooltip": "管理画面を実行しているクライアントの Logs フォルダを開きます",
+					"focusable": false
+				},
+				"tSettings": {
+					"type": "text",
+					"text": "設定",
+					"left": 20,
+					"top": 580,
+					"width": 60,
+					"height": 17,
+					"fontWeight": "bold",
+					"sizingY": "move"
+				},
+				"tInterval": {
+					"type": "text",
+					"text": "送信間隔（秒）",
+					"left": 80,
+					"top": 580,
+					"width": 100,
+					"height": 17,
+					"sizingY": "move"
+				},
+				"inInterval": {
+					"type": "input",
+					"dataSource": "Form.settings.intervalSec",
+					"dataSourceTypeHint": "number",
+					"left": 180,
+					"top": 578,
+					"width": 60,
+					"height": 20,
+					"multiline": "no",
+					"sizingY": "move"
+				},
+				"tLevel": {
+					"type": "text",
+					"text": "診断ログのレベル",
+					"left": 252,
+					"top": 580,
+					"width": 110,
+					"height": 17,
+					"sizingY": "move"
+				},
+				"inLevel": {
+					"type": "input",
+					"dataSource": "Form.settings.diagLevel",
+					"left": 362,
+					"top": 578,
+					"width": 70,
+					"height": 20,
+					"multiline": "no",
+					"sizingY": "move",
+					"placeholder": "info"
+				},
+				"tDebugValue": {
+					"type": "text",
+					"text": "デバッグログの値",
+					"left": 444,
+					"top": 580,
+					"width": 110,
+					"height": 17,
+					"sizingY": "move"
+				},
+				"inDebugValue": {
+					"type": "input",
+					"dataSource": "Form.settings.debugLogValue",
+					"dataSourceTypeHint": "number",
+					"left": 554,
+					"top": 578,
+					"width": 50,
+					"height": 20,
+					"multiline": "no",
+					"sizingY": "move"
+				},
+				"tGroup": {
+					"type": "text",
+					"text": "管理グループ",
+					"left": 616,
+					"top": 580,
+					"width": 90,
+					"height": 17,
+					"sizingY": "move"
+				},
+				"inGroup": {
+					"type": "input",
+					"dataSource": "Form.settings.adminGroup",
+					"left": 706,
+					"top": 578,
+					"width": 120,
+					"height": 20,
+					"multiline": "no",
+					"sizingY": "move",
+					"placeholder": "制限なし"
+				},
+				"bSaveSettings": {
+					"type": "button",
+					"text": "設定を保存",
+					"left": 850,
+					"top": 576,
+					"width": 110,
+					"height": 24,
+					"method": "ObjectMethods/bSaveSettings.4dm",
+					"events": [
+						"onClick"
+					],
+					"sizingX": "move",
+					"sizingY": "move",
+					"focusable": false
+				},
+				"tStatus": {
+					"type": "input",
+					"dataSource": "Form.status",
+					"left": 20,
+					"top": 614,
+					"width": 840,
+					"height": 20,
+					"enterable": false,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"borderStyle": "none",
+					"fill": "transparent",
+					"sizingX": "grow",
+					"sizingY": "move"
+				},
+				"bClose": {
+					"type": "button",
+					"text": "閉じる",
+					"left": 870,
+					"top": 612,
+					"width": 90,
+					"height": 24,
+					"action": "cancel",
+					"sizingX": "move",
+					"sizingY": "move",
+					"focusable": false
+				}
+			}
+		}
+	],
+	"method": "method.4dm"
+}
