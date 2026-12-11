@@ -6,6 +6,7 @@ Case of
 		Else
 			Form.selFolder:=""
 		End if
+		ELC_Admin_UpdateButtons
 	: (FORM Event.code=On Double Clicked)
 		ELC_Admin_ShowError
 End case 

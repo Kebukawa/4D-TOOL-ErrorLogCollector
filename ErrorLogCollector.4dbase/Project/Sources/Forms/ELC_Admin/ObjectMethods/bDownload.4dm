@@ -2,9 +2,8 @@ var $name; $path : Text
 var $zip : Blob
 var $file : 4D.File
 
-If (Form.curCollected=Null)
-	ALERT("回収したエラーの一覧からフォルダを選んでください。")
-Else
+// 行を選んでいないときはボタンが無効になっている
+If (Form.curCollected#Null)
 	$name:=ELC_Str(Form.curCollected.folder)
 	$path:=Select folder("ZIPファイルの保存先を選んでください")
 	If ((OK=1) & ($path#""))

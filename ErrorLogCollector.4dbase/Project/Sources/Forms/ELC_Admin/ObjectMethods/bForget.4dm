@@ -1,9 +1,8 @@
 var $result : Object
 var $name : Text
 
-If (Form.curClient=Null)
-	ALERT("クライアントの一覧からマシンを選んでください。")
-Else
+// 行を選んでいないときはボタンが無効になっている
+If (Form.curClient#Null)
 	$name:=ELC_Str(Form.curClient.machineName)
 	CONFIRM("「"+$name+"」を一覧から削除しますか？（回収済みのエラーは残ります）"; "削除"; "キャンセル")
 	If (OK=1)

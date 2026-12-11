@@ -1,6 +1,6 @@
 # AGENTS.md
 
-このリポジトリで作業するエージェント向けの指示です。仕様と使い方は README.md、開発のルールとリリースの手順は DEVELOPMENT.md を参照してください。
+このリポジトリで作業するエージェント向けの指示です。仕様と手順の詳細は README.md を参照してください。
 
 ## 4D のコードを書くとき
 
@@ -32,18 +32,11 @@
 - **インストール機能**: `ELC_Install`、`ELC_Uninstall`、`ELC_StripBlock`、`ELC_IsInstalled`
 - **管理機能（画面あり）**: `ELC_OpenAdmin`、`ELC_AdminProcess`、`ELC_Admin_*`、フォーム `ELC_Admin`、サーバー側の `ELC_Srv_Admin*`
 - **ログ収集機能**:
-  - クライアント側: `ELC_Start`、`ELC_Client_Startup`、`ELC_OnHostError`、`ELC_ShowErrorDialog`（フォーム `ELC_ErrorDialog`）、`ELC_Ticker`、`ELC_W_*`、`ELC_Ship*`、`ELC_Debug*`
+  - クライアント側: `ELC_Start`、`ELC_Client_Startup`、`ELC_OnHostError`、`ELC_OnErrCall` / `ELC_MethodCalledOnError` / `ELC_TrapBegin` / `ELC_TrapEnd` / `ELC_TrapVars`（区間を限ったエラー処理）、`ELC_ShowErrorDialog`（フォーム `ELC_ErrorDialog`）、`ELC_Ticker`、`ELC_W_*`、`ELC_Ship*`、`ELC_Debug*`
   - サーバー側（「サーバー上で実行」）: `ELC_Srv_Hello`、`ELC_Srv_Poll`、`ELC_Srv_Sizes`、`ELC_Srv_PutChunk`、`ELC_Srv_FileDigest`、`ELC_Srv_RegisterError`、`ELC_Srv_Snapshot`、`ELC_Srv_PendingNeeded`、`ELC_Srv_Finalize`、`ELC_S_*`
 - **共通部品**: `ELC_ErrReset` などのエラー処理、`ELC_Now` などの小さな関数、`ELC_ShowText`（フォーム `ELC_TextView`）、`ELC_Status` / `ELC_ShowStatus`
 
-対象データベースから呼ばれる公開メソッド（`ELC_Start`、`ELC_OnHostError`）の名前と引数は変えないこと。インストール済みの対象データベースのコードが、これらを呼んでいるため。
-
-## 変更の記録
-
-- 変更を行ったら、`CHANGELOG.md` の **いちばん新しい節**（先頭の節）に記録すること（コード、フォーム、スクリプト、ドキュメントの変更を含む）。
-- メソッドを作成・更新したら、対応するメソッドのドキュメント（`ErrorLogCollector.4dbase/Project/Documentation/Methods/<メソッド名>.md`）も作成・更新すること。既存のドキュメントの書式（先頭のコメント、構文、引数の表、説明、例、関連）に合わせる。
-  - ドキュメントが必要なのは、共有メソッド（属性が `"shared":true`）だけ。共有されていない内部メソッドのドキュメントは不要。
-- バージョン番号を上げるときは、`ELC_Version`、`CHANGELOG.md` の節、Git のタグをそろえる（DEVELOPMENT.md を参照）。
+対象データベースから呼ばれる公開メソッド（`ELC_Start`、`ELC_OnHostError`、`ELC_TrapBegin`、`ELC_TrapEnd`、`ELC_OnErrCall`、`ELC_MethodCalledOnError`）の名前と引数は変えないこと。インストール済みの対象データベースのコードが、これらを呼んでいるため。
 
 ## 実装上の注意
 

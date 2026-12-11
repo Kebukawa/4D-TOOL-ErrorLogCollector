@@ -23,17 +23,31 @@ Else
 	$handler:="//%attributes = {\"invisible\":true}"+$cr
 	$handler:=$handler+"// ErrorLogCollector がインストール時に作ったエラー処理メソッドです。手で編集しないでください。"+$cr
 	$handler:=$handler+"// エラーの情報を集めて ErrorLogCollector に渡し、「中断」が選ばれたら処理を中断します。"+$cr
+	$handler:=$handler+"// ELC_OnErrCall でメソッドが指定されていれば、ダイアログを出さずに、そのメソッドを実行します。"+$cr
 	$handler:=$handler+$cr
 	$handler:=$handler+"var $info : Object"+$cr
+	$handler:=$handler+"var $abort : Boolean"+$cr
+	$handler:=$handler+"var $trap : Text"+$cr
 	$handler:=$handler+$cr
 	$handler:=$handler+"$info:=New object"+$cr
+	$handler:=$handler+"$info.handlerVersion:=2"+$cr
 	$handler:=$handler+"$info.errorCode:=Error"+$cr
 	$handler:=$handler+"$info.errorMethod:=Error method"+$cr
 	$handler:=$handler+"$info.errorLine:=Error line"+$cr
 	$handler:=$handler+"$info.errorFormula:=Error formula"+$cr
 	$handler:=$handler+"$info.errors:=Last errors"+$cr
 	$handler:=$handler+"$info.callChain:=Call chain"+$cr
-	$handler:=$handler+"If (ELC_OnHostError($info))"+$cr
+	$handler:=$handler+"$abort:=ELC_OnHostError($info)"+$cr
+	$handler:=$handler+$cr
+	$handler:=$handler+"// ELC_OnErrCall で指定されたメソッドを実行する（そのメソッドの中のエラーでは、もう一度実行しない）"+$cr
+	$handler:=$handler+"$trap:=ELC_TrapBegin"+$cr
+	$handler:=$handler+"If ($trap#\"\")"+$cr
+	$handler:=$handler+Char(Tab)+"Error:=$info.errorCode  // ON ERR CALL のメソッドと同じように Error を参照できるようにする"+$cr
+	$handler:=$handler+Char(Tab)+"EXECUTE METHOD($trap)"+$cr
+	$handler:=$handler+Char(Tab)+"ELC_TrapEnd"+$cr
+	$handler:=$handler+"End if"+$cr
+	$handler:=$handler+$cr
+	$handler:=$handler+"If ($abort)"+$cr
 	$handler:=$handler+Char(Tab)+"ABORT"+$cr
 	$handler:=$handler+"End if"+$cr
 	METHOD SET CODE("ELC_HostErrorHandler"; $handler; *)

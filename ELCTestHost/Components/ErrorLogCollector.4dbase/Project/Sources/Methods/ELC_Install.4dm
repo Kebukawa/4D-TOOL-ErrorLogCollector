@@ -32,7 +32,9 @@ Case of
 		Else
 			$report:=$report+"次の箇所で ON ERR CALL が使われています。そこでローカルのエラー処理が有効な間は、"
 			$report:=$report+"エラーはこのコンポーネントに届きません（"+String($result.found.length)+" 箇所）。"+$cr
-			$report:=$report+$result.found.join($cr)
+			$report:=$report+$result.found.join($cr)+$cr+$cr
+			$report:=$report+"区間を限ってエラー処理メソッドを動かしたいときは、ON ERR CALL の代わりに ELC_OnErrCall を使うと、"
+			$report:=$report+"エラーの回収を続けたまま、指定したメソッドを実行できます（ELC_OnErrCall(\"\") で取り消し）。"
 		End if
 End case 
 

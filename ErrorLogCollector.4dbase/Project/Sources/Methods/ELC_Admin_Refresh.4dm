@@ -41,11 +41,15 @@ Else
 		End if
 	End if
 	Form.curCollected:=Null
+	Form.selCollected:=New collection
 	If (ELC_Str(Form.selFolder)#"")
 		$pos:=Form.collected.extract("folder").indexOf(Form.selFolder)
 		If ($pos>=0)
 			LISTBOX SELECT ROW(*; "lbCollected"; $pos+1; lk replace selection)
 			Form.curCollected:=Form.collected[$pos]
+			Form.selCollected:=New collection(Form.curCollected)
 		End if
 	End if
 End if
+// 選択状態に合わせて、ボタンの有効・無効を切り替える
+ELC_Admin_UpdateButtons

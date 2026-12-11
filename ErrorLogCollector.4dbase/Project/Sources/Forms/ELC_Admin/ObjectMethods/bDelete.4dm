@@ -1,13 +1,10 @@
 var $result : Object
 var $names : Collection
 
-If (Form.selCollected=Null)
-	ALERT("回収したエラーの一覧からフォルダを選んでください。")
-Else
+// 行を選んでいないときはボタンが無効になっている
+If (Form.selCollected#Null)
 	$names:=Form.selCollected.extract("folder")
-	If ($names.length=0)
-		ALERT("回収したエラーの一覧からフォルダを選んでください。")
-	Else
+	If ($names.length>0)
 		CONFIRM("選んだ "+String($names.length)+" 件の回収フォルダを削除しますか？"; "削除"; "キャンセル")
 		If (OK=1)
 			ELC_ErrReset

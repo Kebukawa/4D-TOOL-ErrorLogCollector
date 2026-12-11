@@ -6,7 +6,7 @@
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 560,
-	"windowMinHeight": 574,
+	"windowMinHeight": 668,
 	"windowMaxWidth": 32767,
 	"windowMaxHeight": 32767,
 	"rightMargin": 20,
@@ -229,11 +229,48 @@
 					"textAlign": "left",
 					"focusable": false
 				},
+				"tOnErrCall": {
+					"type": "text",
+					"text": "ELC_OnErrCall（区間を限って、指定したメソッドをエラー時に動かす）",
+					"left": 20,
+					"top": 506,
+					"width": 520,
+					"height": 17,
+					"fontWeight": "bold"
+				},
+				"bOnErrCall": {
+					"type": "button",
+					"text": "区間の中でエラー（ダイアログなしで TEST_OnErrCallTrap を実行）",
+					"left": 20,
+					"top": 528,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bOnErrCall.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
+				"bOnErrCallNested": {
+					"type": "button",
+					"text": "指定したメソッドの中でエラー（「中断」と「続行」を確かめる）",
+					"left": 20,
+					"top": 560,
+					"width": 520,
+					"height": 26,
+					"method": "ObjectMethods/bOnErrCallNested.4dm",
+					"events": [
+						"onClick"
+					],
+					"textAlign": "left",
+					"focusable": false
+				},
 				"tOther": {
 					"type": "text",
 					"text": "その他",
 					"left": 20,
-					"top": 506,
+					"top": 600,
 					"width": 520,
 					"height": 17,
 					"fontWeight": "bold"
@@ -242,7 +279,7 @@
 					"type": "button",
 					"text": "デバッグログを大量に出す（TEST_MakeDebugLog）",
 					"left": 20,
-					"top": 528,
+					"top": 622,
 					"width": 520,
 					"height": 26,
 					"method": "ObjectMethods/bDebugLog.4dm",

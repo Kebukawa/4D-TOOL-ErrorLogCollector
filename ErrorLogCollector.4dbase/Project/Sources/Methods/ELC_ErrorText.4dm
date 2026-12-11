@@ -38,6 +38,9 @@ If (Value type($info.callChain)=Is collection)
 		$details:=$details+$cr
 	End for each
 End if
+If (ELC_Str($info.onErrCall)#"")
+	$details:=$details+$cr+"ELC_OnErrCall で指定されたメソッド「"+ELC_Str($info.onErrCall)+"」を実行しました（ダイアログは表示していません）。"+$cr
+End if
 $details:=$details+$cr+"プロセス: "+ELC_Str($info.processName)+"（"+ELC_Str($info.processNumber)+"）"+$cr
 $details:=$details+"日時: "+ELC_Str($info.clientTime)+$cr
 

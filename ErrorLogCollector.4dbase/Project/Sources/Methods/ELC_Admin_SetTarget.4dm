@@ -4,9 +4,8 @@
 
 var $result : Object
 
-If (Form.curClient=Null)
-	ALERT("クライアントの一覧からマシンを選んでください。")
-Else
+// 行を選んでいないときはボタンが無効になっている
+If (Form.curClient#Null)
 	ELC_ErrReset
 	$result:=ELC_Obj(ELC_Srv_AdminSetTarget(ELC_Str(Form.curClient.machineName); $target; $stopNow))
 	If (ELC_ErrHappened | Not(Bool($result.ok)))
