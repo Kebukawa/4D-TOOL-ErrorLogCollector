@@ -2,6 +2,12 @@
 
 このリポジトリで作業するエージェント向けの指示です。仕様と手順の詳細は README.md を参照してください。
 
+## git の操作
+
+- **コミットは常に利用者が手作業で行う。** エージェントは `git commit`、`git push`、`git tag` を実行しないこと。
+- 作業ツリーやインデックスを書き換える操作（`git add`、`git reset`、`git checkout`、`git stash`、`git merge`、`git rebase` など）もしない。変更はファイルの編集だけで行い、作業ツリーに残しておく。
+- 作業が終わったら、変更したファイルと変更の要点を利用者に伝える。`git status` や `git diff` で確かめるのはかまわない。
+
 ## 4D のコードを書くとき
 
 - 4D 用の Agent Skills（https://github.com/miyako/skills の `4d-skills`）を使うこと。
@@ -50,4 +56,4 @@
 - ボタン: インストール／アンインストール（`ELC_IsInstalled` で切り替え）、Logs フォルダの表示（`SHOW ON DISK`）、管理画面の表示（`ELC_OpenAdmin`）、エラーを起こすメソッドの呼び出し。
 - リポジトリには **インストール前の状態** で保存する。`ELC_HostErrorHandler.4dm` や On Startup のブロックをコミットしないこと。
 - `ELCTestHost/Components/ErrorLogCollector.4dbase` にコンポーネントのコピーを置き、**コミットする**（利用者がすぐに動作を確かめられるように）。4D 20.x でも 21.x でも、このコピーが読み込まれる。
-- コンポーネントのソースを直したら、`Scripts/copy-to-testhost` でコピーをそろえ、ソースとコピーを一緒にコミットすること。
+- コンポーネントのソースを直したら、`Scripts/copy-to-testhost` でコピーをそろえ、ソースとコピーを一緒にコミットできる状態にしておくこと（コミットは利用者が行う。「git の操作」を参照）。
