@@ -29,7 +29,9 @@ If ($env.system=Null:C1517)
 	$env.system:=Get system info:C1571
 	If (Storage:C1525.ELC#Null:C1517)
 		Use (Storage:C1525.ELC)
-			Storage:C1525.ELC.system:=OB Copy:C1225($env.system; ck shared:K85:29)
+			// 入れ子のオブジェクト・コレクションを含むので、ck shared だけでコピーすると別の共有グループになり、
+			// Storage.ELC に代入できない（-10724）。groupWith に Storage.ELC を渡して同じグループにする
+			Storage:C1525.ELC.system:=OB Copy:C1225($env.system; ck shared:K85:29; Storage:C1525.ELC)
 		End use 
 	End if 
 End if 
