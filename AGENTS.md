@@ -1,6 +1,6 @@
 # AGENTS.md
 
-このリポジトリで作業するエージェント向けの指示です。仕様と手順の詳細は README.md を参照してください。
+このリポジトリで作業するエージェント向けの指示です。仕様と使い方は [README.md](README.md)、開発のルールとリリースの手順は [DEVELOPMENT.md](DEVELOPMENT.md) を参照してください。
 
 ## git の操作
 
@@ -43,6 +43,13 @@
 - **共通部品**: `ELC_ErrReset` などのエラー処理、`ELC_Now` などの小さな関数、`ELC_ShowText`（フォーム `ELC_TextView`）、`ELC_Status` / `ELC_ShowStatus`
 
 対象データベースから呼ばれる公開メソッド（`ELC_Start`、`ELC_OnHostError`、`ELC_TrapBegin`、`ELC_TrapEnd`、`ELC_OnErrCall`、`ELC_MethodCalledOnError`）の名前と引数は変えないこと。インストール済みの対象データベースのコードが、これらを呼んでいるため。
+
+## 変更の記録
+
+- 変更を行ったら、[`CHANGELOG.md`](CHANGELOG.md) の **いちばん新しい節**（先頭の節）に記録すること（コード、フォーム、スクリプト、ドキュメントの変更を含む）。
+- メソッドを作成・更新したら、対応するメソッドのドキュメント（[`ErrorLogCollector.4dbase/Project/Documentation/Methods/`](ErrorLogCollector.4dbase/Project/Documentation/Methods/) の `<メソッド名>.md`）も作成・更新すること。既存のドキュメントの書式（先頭のコメント、構文、引数の表、説明、例、関連）に合わせる。
+  - ドキュメントが必要なのは、共有メソッド（属性が `"shared":true`）だけ。共有されていない内部メソッドのドキュメントは不要。
+- バージョン番号を上げるときは、`ELC_Version`、[`CHANGELOG.md`](CHANGELOG.md) の節、Git のタグをそろえる（[DEVELOPMENT.md](DEVELOPMENT.md) を参照）。
 
 ## 実装上の注意
 

@@ -24,10 +24,10 @@
 
 | 機能 | 内容 |
 |---|---|
-| インストール機能 | `ELC_Install` / `ELC_Uninstall`。対象データベースにログ収集機能を組み込む・取り外す |
-| 管理機能（画面あり） | `ELC_OpenAdmin`。クライアントの一覧、デバッグ対象の切り替え、回収したエラーの表示・ZIPでの保存・削除、設定 |
+| インストール機能 | [`ELC_Install`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_Install.md) / [`ELC_Uninstall`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_Uninstall.md)。対象データベースにログ収集機能を組み込む・取り外す |
+| 管理機能（画面あり） | [`ELC_OpenAdmin`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OpenAdmin.md)。クライアントの一覧、デバッグ対象の切り替え、回収したエラーの表示・ZIPでの保存・削除、設定 |
 | ログ収集機能 | エラーの検知、4D標準に近いエラーダイアログの表示、ログの記録、サーバーへの送信と復元 |
-| 区間を限ったエラー処理 | `ELC_OnErrCall`。`ON ERR CALL` の代わりに使い、エラーの回収を続けたまま、指定した区間だけ独自のエラー処理メソッドを動かす（[下の節](#on-err-call-の代わりに-elc_onerrcall)を参照） |
+| 区間を限ったエラー処理 | [`ELC_OnErrCall`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OnErrCall.md)。`ON ERR CALL` の代わりに使い、エラーの回収を続けたまま、指定した区間だけ独自のエラー処理メソッドを動かす（[下の節](#on-err-call-の代わりに-elc_onerrcall)を参照） |
 
 ### ログ収集のしくみ
 
@@ -48,7 +48,8 @@ clients.json         クライアントの一覧（過去に接続したクラ�
 sessions/<ID>/       受信して復元中のログ（作業領域。自動で片付く）
 errors/              コンポーネント内で起きたエラーの記録（調査用）
 collected/20261207_143512_192-168-1-25/
-    error.json       エラー情報（Last errors、Call chain、メソッド名、行番号、式など）
+    error.json       エラー情報（Last errors、Call chain、メソッド名、行番号、式など）と、クライアントの情報・環境
+                     （OS・CPU・メモリ・ネットワーク・ボリューム、4Dの動作状況、言語、タイムゾーン、画面など。client.env）
     meta.json        マシン名・IP・ユーザー・受信日時・回収したファイルの一覧
     diagnostic/      診断ログ
     debug/           デバッグログ
@@ -58,7 +59,7 @@ collected/20261207_143512_192-168-1-25/
 
 4D の `ON ERR CALL` でローカルのエラー処理を設定すると、その間に起きたエラーはログ収集コンポーネントに届かず、回収できません。ファイルの読み込みや外部との通信など、`ON ERR CALL` でエラーを受け止めている箇所は多く、そこで起きた想定外のエラーこそ調べたいことがあります。
 
-`ELC_OnErrCall` を `ON ERR CALL` の代わりに使うと、**エラーの回収を続けたまま、プロセスの特定の区間だけ、独自のエラー処理メソッドを動かせます**。
+[`ELC_OnErrCall`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OnErrCall.md) を `ON ERR CALL` の代わりに使うと、**エラーの回収を続けたまま、プロセスの特定の区間だけ、独自のエラー処理メソッドを動かせます**。
 
 ```4d
 ELC_OnErrCall("ErrorTrap")   // ここから、このプロセスでエラーが起きたら ErrorTrap を実行する
@@ -68,7 +69,7 @@ ELC_OnErrCall("")            // 取り消す（通常のエラーダイアログ
 
 - **今のエラー処理メソッドをそのまま使えます**: 区間の中のエラーでは、ダイアログを出さず、処理を中断せずに、指定したメソッドを実行します。指定したメソッドの中では `Error` や `Last errors` などを参照できるので、`ON ERR CALL` 用に書いたメソッドを書き換えずに使えます。
 - **エラーは取りこぼしません**: 区間の中のエラーも、ほかのエラーと同じように、エラー情報とログをサーバーに回収します。
-- **置き換えは1行ずつ**: `ON ERR CALL("ErrorTrap")` を `ELC_OnErrCall("ErrorTrap")` に、`Method called on error` を `ELC_MethodCalledOnError` に置き換えます。`ELC_Install` を実行すると、`ON ERR CALL` を使っている箇所が一覧で表示されるので、置き換えの候補が分かります。
+- **置き換えは1行ずつ**: `ON ERR CALL("ErrorTrap")` を `ELC_OnErrCall("ErrorTrap")` に、`Method called on error` を [`ELC_MethodCalledOnError`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_MethodCalledOnError.md) に置き換えます。[`ELC_Install`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_Install.md) を実行すると、`ON ERR CALL` を使っている箇所が一覧で表示されるので、置き換えの候補が分かります。
 - **エラー処理メソッド自身の不具合も見逃しません**: 指定したメソッドの中でエラーが起きたときは、通常のエラーダイアログを表示して回収します。「中断」が選ばれたら、そのプロセスの指定も取り消します。
 
 使い方と細かい動きは、[ELC_OnErrCall の説明](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OnErrCall.md)を参照してください（今の指定を取り出す [ELC_MethodCalledOnError](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_MethodCalledOnError.md) もあります）。
@@ -86,6 +87,7 @@ ELC_OnErrCall("")            // 取り消す（通常のエラーダイアログ
 ├── Scripts/
 │   ├── copy-to-testhost.sh / .bat   コンポーネントのソースを ELCTestHost/Components にコピーしてそろえる
 │   └── make-release-zip.sh / .bat   リリース用の ZIP（build/4D-TOOL-ErrorLogCollector.zip）を作る
+├── DEVELOPMENT.md               開発のルールとリリースの手順
 ├── CHANGELOG.md
 └── LICENSE
 ```
@@ -96,10 +98,10 @@ ELC_OnErrCall("")            // 取り消す（通常のエラーダイアログ
 
 1. GitHub のリリースから `4D-TOOL-ErrorLogCollector.zip` をダウンロードして展開します（またはリポジトリの `ErrorLogCollector.4dbase` を使います）。
 2. `ErrorLogCollector.4dbase` フォルダを、対象データベースの `Components` フォルダ（`Project` フォルダと同じ階層）に置きます。
-3. 対象データベースをインタープリターで開き、メソッド実行ダイアログから `ELC_Install` を実行します。リモートクライアントから実行してもかまいません（コードの書き換えはサーバー上で行います）。
+3. 対象データベースをインタープリターで開き、メソッド実行ダイアログから [`ELC_Install`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_Install.md) を実行します。リモートクライアントから実行してもかまいません（コードの書き換えはサーバー上で行います）。
    - メソッド `ELC_HostErrorHandler` が作られます。
    - On Startup の先頭に、目印のコメントで囲んだ数行が挿入されます（何度実行しても重複しません）。
-   - 対象データベースのコードで `ON ERR CALL` を使っている箇所が一覧で表示されます。そこでローカルのエラー処理が有効な間は、エラーはこのコンポーネントに届きません（`ELC_OnErrCall` への置き換えを検討してください。[「ON ERR CALL の代わりに ELC_OnErrCall」](#on-err-call-の代わりに-elc_onerrcall)を参照）。
+   - 対象データベースのコードで `ON ERR CALL` を使っている箇所が一覧で表示されます。そこでローカルのエラー処理が有効な間は、エラーはこのコンポーネントに届きません（[`ELC_OnErrCall`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OnErrCall.md) への置き換えを検討してください。[「ON ERR CALL の代わりに ELC_OnErrCall」](#on-err-call-の代わりに-elc_onerrcall)を参照）。
 4. クライアントを接続し直すと、そのクライアントでログの記録と回収が始まります。
    - 4D Server の再起動が必要なのは、コンポーネントを新しく置いたときと、入れ替えたときです（手順2のあとに再起動していれば、インストール後の再起動は不要です）。
    - リモートクライアントには、サーバーからコンポーネントが自動で配られます。
@@ -113,11 +115,11 @@ ELC_OnErrCall("")            // 取り消す（通常のエラーダイアログ
 
 ### 管理画面
 
-管理用のクライアントで、メソッド実行ダイアログから `ELC_OpenAdmin` を実行します。対象データベースに管理用のメソッドやメニューを追加する必要はありません。
+管理用のクライアントで、メソッド実行ダイアログから [`ELC_OpenAdmin`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OpenAdmin.md) を実行します。対象データベースに管理用のメソッドやメニューを追加する必要はありません。
 
 ### 取り外し
 
-`ELC_Uninstall` を実行し、再起動してから、メソッド `ELC_HostErrorHandler` とコンポーネントを削除します。
+[`ELC_Uninstall`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_Uninstall.md) を実行し、再起動してから、メソッド `ELC_HostErrorHandler` とコンポーネントを削除します。
 
 ### 旧版（SyntaxErrorCollector）からの移行
 
@@ -138,7 +140,7 @@ ELC_OnErrCall("")            // 取り消す（通常のエラーダイアログ
 
 ### 4D 20.x
 
-1. 新しい版の `4D-TOOL-ErrorLogCollector.zip` を展開し、`CHANGELOG.md` で変更点を確かめます。**「`ELC_Install` を実行し直す」と書かれた変更があれば、手順5が必要です。** 今の版のバージョン番号は、メソッド実行ダイアログから `ELC_Version` を実行すると分かります。
+1. 新しい版の `4D-TOOL-ErrorLogCollector.zip` を展開し、ZIP の中の `CHANGELOG.md` で変更点を確かめます（リポジトリの[最新の変更履歴](CHANGELOG.md)でも確かめられます）。**「[`ELC_Install`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_Install.md) を実行し直す」と書かれた変更があれば、手順5が必要です。** 今の版のバージョン番号は、メソッド実行ダイアログから [`ELC_Version`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_Version.md) を実行すると分かります。
 2. 4D Server を終了します（クライアントもすべて切断されます）。
 3. 対象データベースの `Components` フォルダにある `ErrorLogCollector.4dbase` を、`Components` の**外**に移して残しておきます（元に戻すときに使います）。`Components` の中に名前を変えて残すと、同じコンポーネントが2つ読み込まれてしまうので避けてください。
 4. 新しい `ErrorLogCollector.4dbase` フォルダを `Components` に置き、4D Server を起動します。
@@ -147,7 +149,7 @@ ELC_OnErrCall("")            // 取り消す（通常のエラーダイアログ
 5. （必要なときだけ）対象データベースをインタープリターで開いた状態で、メソッド実行ダイアログから `ELC_Install` を実行します。
    - `ELC_HostErrorHandler` が新しい版の内容で作り直されます。On Startup のブロックは重複しません。
    - 実行し直すべきか迷ったときは、実行してかまいません（何度実行しても結果は同じです）。
-6. クライアントを接続し直し、`ELC_Version` で新しいバージョン番号が返ることと、管理画面（`ELC_OpenAdmin`）で回収が続いていることを確かめます。
+6. クライアントを接続し直し、`ELC_Version` で新しいバージョン番号が返ることと、管理画面（[`ELC_OpenAdmin`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OpenAdmin.md)）で回収が続いていることを確かめます。
 
 ### 4D 21.x
 
@@ -178,25 +180,33 @@ ELC_OnErrCall("")            // 取り消す（通常のエラーダイアログ
 | IP が取れるか | クライアント/サーバーで実行し、回収フォルダ名の末尾と管理画面の IP を見る |
 | 間引きしないか | 「同じエラーを3回続けて起こす」で、回収フォルダが3つできるか |
 | ローカルのエラー処理がある場所では届かないか | 「ローカルのエラー処理の中でエラー」で、回収フォルダが増えないか |
-| ELC_OnErrCall の区間の中のエラー | 「区間の中でエラー」で、ダイアログが出ずに処理が続き、表示された実行回数が 1、回収フォルダが1つ増えるか |
+| [ELC_OnErrCall](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OnErrCall.md) の区間の中のエラー | 「区間の中でエラー」で、ダイアログが出ずに処理が続き、表示された実行回数が 1、回収フォルダが1つ増えるか |
 | ELC_OnErrCall で指定したメソッドの中のエラー | 「指定したメソッドの中でエラー」で、ダイアログが1回だけ出るか。「続行」で処理が続くか。「中断」のあとに「区間の中でエラー」を押して、指定が残っている旨の表示が出ず、実行回数が 1 になるか |
 | デバッグログが 10MB で分割され、すべて送られるか | デバッグ対象のマシンで「デバッグログを大量に出す」を数回実行する |
 | 終了に時間がかからないか | デバッグ対象のマシンで、送信中に4Dを終了する |
 
-## 開発のルール
+## 開発とリリース
 
-- **コンポーネントの編集は 4D 20.x で行います。** 21.x で開いて保存すると、20.x で開けなくなるおそれがあります。21.x では動作の確認だけにします。
-- **4D 21.x の対象データベースから、コンポーネントのコードを編集しないでください。** 20 R9 以降は、ソースのコンポーネントをホストから編集できますが、配布元とずれる原因になります。
-- コードは 4D 20.x で動く書き方にします（20 R 以降の機能は使いません）。
-- コマンドは番号付き（トークン付き）で保存する方針です（20 R7 以降で名前が変わったコマンドに備えるため）。4D の環境設定「Include tokens in project source files」（プロジェクトのソースファイルにトークンを含める）で切り替わります。すべてのメソッドを番号付きにする手順は、4D で確かめてからここに追記します。
-- コードを直したら、4D 20.x と 21.x の両方で構文チェックを行います。
-- **コンポーネントのソースを直したら、`Scripts/copy-to-testhost.sh`（Windows は `.bat`）で `ELCTestHost/Components` をそろえ、ソースとコピーを一緒にコミットします。** テスト用の対象データベースは `Components` のコピーを読み込むので、そろえないと古いコードで動きます。
+開発のルールとリリースの手順は [DEVELOPMENT.md](DEVELOPMENT.md) にまとめています。
 
-## リリースの手順
+### AI の使用について
 
-1. `ELC_Version` が返すバージョン番号を更新し、`CHANGELOG.md` に変更点を書きます。`Scripts/copy-to-testhost` で `ELCTestHost/Components` もそろえます。
-2. `Scripts/make-release-zip.sh`（Windows は `.bat`）で `build/4D-TOOL-ErrorLogCollector.zip` を作ります。
-3. GitHub でバージョン番号と同じタグ（例 `0.2.0`。`v` は付けない）のリリースを作り、ZIP を添付します。
+このコンポーネントは、生成 AI を使って作成しています。
+
+This component was developed with the assistance of generative AI (Claude Opus 5.5 by Anthropic).
+
+| 項目 | 内容 |
+|---|---|
+| AI | Claude（Anthropic） |
+| モデル | Claude Opus 5.5（モデル ID: `claude-opus-5-5`） |
+| 使用した環境 | Claude アプリ（エージェント機能。ファイルの作成・編集を AI が直接行う） |
+| 参照した 4D 用の知識 | Agent Skills for 4D（https://github.com/miyako/skills）。4D のコマンドの確認には、同リポジトリ v0.1.11 の検索ツール（4D 21 R5 ベータ版のドキュメントにもとづく）を、フォームの検証にはスキーマ検証ツールを使用 |
+| 作成時期 | 2026年12月（バージョン 0.2.1 の時点の情報） |
+
+- **AI が行ったこと**: 仕様の検討、コード（メソッド・フォーム）、スクリプト、ドキュメントの作成
+- **人が行ったこと**: 仕様の決定、レビュー、4D（20.8）での動作確認と構文チェック
+
+使用するモデルは今後変わることがあります。各バージョンの作成に使ったモデルは、[`CHANGELOG.md`](CHANGELOG.md) に記録します。
 
 ## ライセンス
 

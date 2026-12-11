@@ -9,11 +9,11 @@
 - コードは 4D 20.x で動く書き方にします（20 R 以降の機能は使いません）。
 - コマンドは番号付き（トークン付き）で保存する方針です（20 R7 以降で名前が変わったコマンドに備えるため）。4D の環境設定「Include tokens in project source files」（プロジェクトのソースファイルにトークンを含める）で切り替わります。すべてのメソッドを番号付きにする手順は、4D で確かめてからここに追記します。
 - コードを直したら、4D 20.x と 21.x の両方で構文チェックを行います。
-- 変更を行ったら、`CHANGELOG.md` の現在のバージョン（0.2.3）の節に記録します。
+- 変更を行ったら、[`CHANGELOG.md`](CHANGELOG.md) の現在のバージョン（0.2.4）の節に記録します。
 - **コンポーネントのソースを直したら、`Scripts/copy-to-testhost.sh`（Windows は `.bat`）で `ELCTestHost/Components` をそろえ、ソースとコピーを一緒にコミットします。** テスト用の対象データベースは `Components` のコピーを読み込むので、そろえないと古いコードで動きます。
 
 ## リリースの手順
 
-1. `ELC_Version` が返すバージョン番号を更新し、`CHANGELOG.md` に変更点を書きます。`Scripts/copy-to-testhost` で `ELCTestHost/Components` もそろえます。
+1. `ELC_Version` が返すバージョン番号を更新し、[`CHANGELOG.md`](CHANGELOG.md) に変更点を書きます。`Scripts/copy-to-testhost` で `ELCTestHost/Components` もそろえます。
 2. `Scripts/make-release-zip.sh`（Windows は `.bat`）で `build/4D-TOOL-ErrorLogCollector.zip` を作ります。
 3. GitHub でバージョン番号と同じタグ（例 `0.2.0`。`v` は付けない）のリリースを作り、ZIP を添付します。

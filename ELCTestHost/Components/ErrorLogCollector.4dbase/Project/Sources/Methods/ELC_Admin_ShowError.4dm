@@ -8,9 +8,8 @@ var $form : Object
 var $window; $found; $count; $offset; $i; $left; $top; $right; $bottom : Integer
 ARRAY LONGINT($windows; 0)
 
-If (Form.curCollected=Null)
-	ALERT("回収したエラーの一覧からフォルダを選んでください。")
-Else 
+// 行を選んでいないときはボタンが無効になっている（空行のダブルクリックでは何もしない）
+If (Form.curCollected#Null)
 	$name:=ELC_Str(Form.curCollected.folder)
 	
 	// 管理画面のプロセスで開いているエラー内容のウィンドウを探す

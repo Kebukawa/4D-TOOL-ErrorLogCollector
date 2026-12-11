@@ -39,7 +39,7 @@
 					"text": "クライアント（過去に接続したクライアントを含む。最後のセッションが新しい順）",
 					"left": 20,
 					"top": 44,
-					"width": 400,
+					"width": 600,
 					"height": 17
 				},
 				"lbClients": {
@@ -415,7 +415,7 @@
 					"text": "このクライアントのLogsフォルダを表示",
 					"left": 622,
 					"top": 540,
-					"width": 220,
+					"width": 290,
 					"height": 24,
 					"method": "ObjectMethods/bShowLogs.4dm",
 					"events": [

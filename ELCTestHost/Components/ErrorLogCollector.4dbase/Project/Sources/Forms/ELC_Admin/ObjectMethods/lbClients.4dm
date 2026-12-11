@@ -5,4 +5,5 @@ If (FORM Event.code=On Selection Change)
 	Else
 		Form.selMachine:=""
 	End if
+	ELC_Admin_UpdateButtons
 End if
