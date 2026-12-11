@@ -1,12 +1,12 @@
-//%attributes = {"invisible":true}
+//%attributes = {"invisible":true,"lang":"en"}
 // フォルダにデバッグログのファイルがあるかを返す
-#DECLARE($folder : 4D.Folder) -> $has : Boolean
+#DECLARE($folder : 4D:C1709.Folder)->$has : Boolean
 
-var $file : 4D.File
+var $file : 4D:C1709.File
 
-$has:=False
+$has:=False:C215
 For each ($file; ELC_LogFiles($folder))
-	If (Position("4DDebugLog"; $file.fullName)=1)
-		$has:=True
-	End if
-End for each
+	If (Position:C15("4DDebugLog"; $file.fullName)=1)
+		$has:=True:C214
+	End if 
+End for each 

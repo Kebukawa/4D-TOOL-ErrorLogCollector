@@ -1,5 +1,13 @@
 # 変更履歴
 
+## 0.3.0
+
+- バージョン番号を 0.3.0 に変更
+- 開発: トークンのないコマンドを洗い出すスクリプト `Scripts/check-tokens.sh` / `.bat`（本体は `check-tokens.ps1`）と、調べるコマンドの一覧 `Scripts/renamed-commands.txt` を追加
+  - 4D 21.2 で、サーバー側のクライアントの特定（マシン名・IP が `unknown` になる）と管理画面の一覧の読み込みが失敗していた。原因は、ソースがトークンなしで保存されていて、20 R7 で名前の変わった `Get process activity` を 4D 21.x が解決できず -10508 になること。同じ理由で `PROCESS PROPERTIES`（error.json の `processName` が空）と `GET MEMORY STATISTICS`（`client.env.memory` が空）も動いていなかった
+  - 開発用メソッド `__ResaveAllMethods`（とエラー処理の `__ResaveAllMethods_Err`）を追加。すべてのメソッドを `METHOD GET CODE` / `METHOD SET CODE` で保存し直し、トークンを付ける。「プロジェクトのソースファイルにトークンを含める」がオフのときは実行しない
+  - AGENTS.md・DEVELOPMENT.md に、トークンの扱い（既存のトークンを消さない、番号を推測で書かない、4D 20.x で保存し直して付ける、作業の終わりに check-tokens を実行する）と、すべてのメソッドを番号付きにする手順を追記
+
 ## 0.2.4
 
 - バージョン番号を 0.2.4 に変更

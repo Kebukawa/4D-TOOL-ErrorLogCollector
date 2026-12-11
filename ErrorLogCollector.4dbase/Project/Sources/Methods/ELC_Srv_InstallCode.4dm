@@ -1,22 +1,22 @@
-//%attributes = {"invisible":true,"executedOnServer":true}
+//%attributes = {"invisible":true,"executedOnServer":true,"lang":"en"}
 // [サーバー上で実行] 対象データベースのコードを書き換えて、ログ収集機能を組み込む（ELC_Install から呼ばれる）。
 // リモートクライアントの手元のプロジェクト（.4DZ）は書き込めないため、サーバー上の本来のプロジェクトを書き換える。
 // スタンドアロンの4Dでは、そのまま手元で実行される。
-#DECLARE() -> $result : Object
+#DECLARE()->$result : Object
 
 var $cr; $handler; $startup; $rest; $first; $block; $code : Text
 var $lines; $found : Collection
 var $i : Integer
 var $oldHandler : Boolean
-ARRAY TEXT($paths; 0)
-ARRAY TEXT($codes; 0)
+ARRAY TEXT:C222($paths; 0)
+ARRAY TEXT:C222($codes; 0)
 
-$cr:=Char(Carriage return)
-$result:=New object("ok"; False; "error"; ""; "found"; New collection; "oldHandler"; False)
+$cr:=Char:C90(Carriage return:K15:38)
+$result:=New object:C1471("ok"; False:C215; "error"; ""; "found"; New collection:C1472; "oldHandler"; False:C215)
 
-If (Is compiled mode(*))
+If (Is compiled mode:C492(*))
 	$result.error:="対象データベースがコンパイルモードで動いているため、インストールできません。インタープリターで開いて実行してください。"
-Else
+Else 
 	ELC_ErrReset
 	
 	// 1. ホストのエラー処理メソッド
@@ -42,15 +42,15 @@ Else
 	$handler:=$handler+"// ELC_OnErrCall で指定されたメソッドを実行する（そのメソッドの中のエラーでは、もう一度実行しない）"+$cr
 	$handler:=$handler+"$trap:=ELC_TrapBegin"+$cr
 	$handler:=$handler+"If ($trap#\"\")"+$cr
-	$handler:=$handler+Char(Tab)+"Error:=$info.errorCode  // ON ERR CALL のメソッドと同じように Error を参照できるようにする"+$cr
-	$handler:=$handler+Char(Tab)+"EXECUTE METHOD($trap)"+$cr
-	$handler:=$handler+Char(Tab)+"ELC_TrapEnd"+$cr
+	$handler:=$handler+Char:C90(Tab:K15:37)+"Error:=$info.errorCode  // ON ERR CALL のメソッドと同じように Error を参照できるようにする"+$cr
+	$handler:=$handler+Char:C90(Tab:K15:37)+"EXECUTE METHOD($trap)"+$cr
+	$handler:=$handler+Char:C90(Tab:K15:37)+"ELC_TrapEnd"+$cr
 	$handler:=$handler+"End if"+$cr
 	$handler:=$handler+$cr
 	$handler:=$handler+"If ($abort)"+$cr
-	$handler:=$handler+Char(Tab)+"ABORT"+$cr
+	$handler:=$handler+Char:C90(Tab:K15:37)+"ABORT"+$cr
 	$handler:=$handler+"End if"+$cr
-	METHOD SET CODE("ELC_HostErrorHandler"; $handler; *)
+	METHOD SET CODE:C1194("ELC_HostErrorHandler"; $handler; *)
 	
 	// 2. On Startup の先頭にブロックを挿入する
 	$block:="// >>> ErrorLogCollector BEGIN（ELC_Install が挿入しました。手で編集しないでください）"+$cr
@@ -59,45 +59,45 @@ Else
 	$block:=$block+"// <<< ErrorLogCollector END"
 	
 	$startup:=""
-	METHOD GET CODE("[databaseMethod]/onStartup"; $startup; 0; *)
+	METHOD GET CODE:C1190("[databaseMethod]/onStartup"; $startup; 0; *)
 	$rest:=ELC_StripBlock($startup)
 	$first:=""
-	$lines:=Split string($rest; $cr)
+	$lines:=Split string:C1554($rest; $cr)
 	If ($lines.length>0)
-		If (Position("//%attributes"; $lines[0])=1)
+		If (Position:C15("//%attributes"; $lines[0])=1)
 			$first:=$lines[0]
 			$lines.remove(0)
 			$rest:=$lines.join($cr)
-		End if
-	End if
+		End if 
+	End if 
 	$code:=$block+$cr+$rest
 	If ($first#"")
 		$code:=$first+$cr+$code
-	End if
-	METHOD SET CODE("[databaseMethod]/onStartup"; $code; *)
+	End if 
+	METHOD SET CODE:C1194("[databaseMethod]/onStartup"; $code; *)
 	
 	// 3. ON ERR CALL を使っている箇所を探す
-	METHOD GET PATHS(Path all objects; $paths; *)
-	$oldHandler:=(Find in array($paths; "SEC_HostErrorHandler")>0)  // 旧版（SyntaxErrorCollector）が作ったメソッド
-	METHOD GET CODE($paths; $codes; 0; *)
-	$found:=New collection
-	For ($i; 1; Size of array($paths))
+	METHOD GET PATHS:C1163(Path all objects:K72:16; $paths; *)
+	$oldHandler:=(Find in array:C230($paths; "SEC_HostErrorHandler")>0)  // 旧版（SyntaxErrorCollector）が作ったメソッド
+	METHOD GET CODE:C1190($paths; $codes; 0; *)
+	$found:=New collection:C1472
+	For ($i; 1; Size of array:C274($paths))
 		Case of 
 			: ($paths{$i}="ELC_HostErrorHandler")
 			: ($paths{$i}="SEC_HostErrorHandler")
 			: ($paths{$i}="[databaseMethod]/onStartup")
-				If (Position("ON ERR CALL"; ELC_StripBlock($codes{$i}))>0)
+				If (Position:C15("ON ERR CALL"; ELC_StripBlock($codes{$i}))>0)
 					$found.push($paths{$i})
-				End if
-			: (Position("ON ERR CALL"; $codes{$i})>0)
+				End if 
+			: (Position:C15("ON ERR CALL"; $codes{$i})>0)
 				$found.push($paths{$i})
 		End case 
-	End for
+	End for 
 	
 	$result.found:=$found
 	$result.oldHandler:=$oldHandler
-	$result.ok:=Not(ELC_ErrHappened)
-	If (Not($result.ok))
+	$result.ok:=Not:C34(ELC_ErrHappened)
+	If (Not:C34($result.ok))
 		$result.error:=ELC_ErrText
-	End if
-End if
+	End if 
+End if 
