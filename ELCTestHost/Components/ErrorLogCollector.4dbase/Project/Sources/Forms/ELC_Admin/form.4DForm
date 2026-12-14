@@ -34,6 +34,22 @@
 					"height": 20,
 					"fontWeight": "bold"
 				},
+				"tVersion": {
+					"type": "input",
+					"dataSource": "Form.version",
+					"left": 660,
+					"top": 14,
+					"width": 300,
+					"height": 20,
+					"enterable": false,
+					"focusable": false,
+					"multiline": "no",
+					"scrollbarVertical": "hidden",
+					"borderStyle": "none",
+					"fill": "transparent",
+					"textAlign": "right",
+					"sizingX": "move"
+				},
 				"tClients": {
 					"type": "text",
 					"text": "クライアント（過去に接続したクライアントを含む。最後のセッションが新しい順）",

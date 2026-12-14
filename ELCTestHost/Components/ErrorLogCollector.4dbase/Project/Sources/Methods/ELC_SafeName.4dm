@@ -1,19 +1,19 @@
-//%attributes = {"invisible":true}
+//%attributes = {"invisible":true,"lang":"en"}
 // IP アドレスなどをフォルダ名に使える文字だけにする（英数字とハイフン）
-#DECLARE($text : Text) -> $safe : Text
+#DECLARE($text : Text)->$safe : Text
 
 var $i : Integer
 var $char : Text
 
 $safe:=""
-For ($i; 1; Length($text))
-	$char:=Substring($text; $i; 1)
-	If (Match regex("^[A-Za-z0-9]$"; $char))
+For ($i; 1; Length:C16($text))
+	$char:=Substring:C12($text; $i; 1)
+	If (Match regex:C1019("^[A-Za-z0-9]$"; $char))
 		$safe:=$safe+$char
-	Else
+	Else 
 		$safe:=$safe+"-"
-	End if
-End for
+	End if 
+End for 
 If ($safe="")
 	$safe:="unknown"
-End if
+End if 

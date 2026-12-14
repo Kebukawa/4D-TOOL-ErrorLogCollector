@@ -1,5 +1,5 @@
-//%attributes = {"invisible":true}
+//%attributes = {"invisible":true,"lang":"en"}
 // オブジェクトを JSON ファイルに書く
-#DECLARE($file : 4D.File; $object : Object)
+#DECLARE($file : 4D:C1709.File; $object : Object)
 
-$file.setText(JSON Stringify($object; *))
+$file.setText(JSON Stringify:C1217($object; *))

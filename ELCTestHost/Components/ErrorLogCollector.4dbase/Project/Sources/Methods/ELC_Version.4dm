@@ -1,5 +1,5 @@
-//%attributes = {"invisible":true,"shared":true}
+//%attributes = {"invisible":true,"shared":true,"lang":"en"}
 // ErrorLogCollector のバージョンを返す
-#DECLARE() -> $version : Text
+#DECLARE()->$version : Text
 
-$version:="0.3.0"
+$version:="0.3.1"

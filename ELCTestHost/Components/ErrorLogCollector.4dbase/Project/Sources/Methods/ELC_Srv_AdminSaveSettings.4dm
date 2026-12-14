@@ -1,25 +1,25 @@
-//%attributes = {"invisible":true,"executedOnServer":true}
+//%attributes = {"invisible":true,"executedOnServer":true,"lang":"en"}
 // [サーバー上で実行] 管理画面から設定を保存する（値を確かめてから保存）
-#DECLARE($input : Object) -> $result : Object
+#DECLARE($input : Object)->$result : Object
 
 var $settings; $lock : Object
 var $level : Text
 var $value; $interval; $chunk : Integer
 
 ELC_ErrReset
-$result:=New object("ok"; False; "error"; "")
-If (Not(ELC_S_AdminAllowed))
+$result:=New object:C1471("ok"; False:C215; "error"; "")
+If (Not:C34(ELC_S_AdminAllowed))
 	$result.error:="管理画面を使う権限がありません"
-Else
+Else 
 	$settings:=ELC_S_Settings
-	$interval:=Num($input.intervalSec)
+	$interval:=Num:C11($input.intervalSec)
 	$level:=ELC_Str($input.diagLevel)
-	$value:=Num($input.debugLogValue)
-	$chunk:=Num($input.chunkKB)
+	$value:=Num:C11($input.debugLogValue)
+	$chunk:=Num:C11($input.chunkKB)
 	Case of 
 		: ($interval<10)
 			$result.error:="送信間隔は10秒以上にしてください"
-		: (New collection("error"; "warn"; "info"; "debug"; "trace").indexOf($level)<0)
+		: (New collection:C1472("error"; "warn"; "info"; "debug"; "trace").indexOf($level)<0)
 			$result.error:="診断ログのレベルは error / warn / info / debug / trace のどれかにしてください"
 		: ($value<1)
 			$result.error:="デバッグログの値は1以上にしてください"
@@ -36,10 +36,10 @@ Else
 			$lock:=ELC_S_Lock
 			Use ($lock)
 				ELC_S_WriteJSON(ELC_S_Root.file("settings.json"); $settings)
-			End use
-			$result.ok:=Not(ELC_ErrHappened)
-			If (Not($result.ok))
+			End use 
+			$result.ok:=Not:C34(ELC_ErrHappened)
+			If (Not:C34($result.ok))
 				$result.error:=ELC_ErrText
-			End if
+			End if 
 	End case 
-End if
+End if 

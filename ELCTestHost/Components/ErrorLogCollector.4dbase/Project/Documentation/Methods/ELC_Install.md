@@ -20,7 +20,7 @@ $report:=ELC_Install
 
 - エラー処理メソッド `ELC_HostErrorHandler` を作成します。
 - On Startup の先頭に、目印のコメントで囲んだブロック（`ON ERR CALL("ELC_HostErrorHandler"; ek global)` と `ELC_Start`）を挿入します。何度実行しても重複しません。旧版（SyntaxErrorCollector）のブロックがあれば取り除きます。
-- 対象データベースのコードで `ON ERR CALL` を使っている箇所を一覧にします。そこでローカルのエラー処理が有効な間は、エラーはこのコンポーネントに届きません。区間を限ってエラー処理メソッドを動かしたいときは、`ON ERR CALL` の代わりに `ELC_OnErrCall` を使うと、エラーの回収を続けられます。
+- 対象データベースのコードで `ON ERR CALL` を使っている箇所を一覧にします。コメント（`//` から行末まで、`/* 〜 */`）の中の `ON ERR CALL` は数えません。そこでローカルのエラー処理が有効な間は、エラーはこのコンポーネントに届きません。区間を限ってエラー処理メソッドを動かしたいときは、`ON ERR CALL` の代わりに `ELC_OnErrCall` を使うと、エラーの回収を続けられます。
 - 旧版のメソッド `SEC_HostErrorHandler` が残っていれば知らせます（自動では削除しません）。
 
 4D Server 以外で実行したときは、結果をウィンドウに表示します。

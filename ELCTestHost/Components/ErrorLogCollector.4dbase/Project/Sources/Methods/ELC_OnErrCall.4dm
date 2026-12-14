@@ -1,4 +1,4 @@
-//%attributes = {"shared":true}
+//%attributes = {"shared":true,"lang":"en"}
 // 4D の ON ERR CALL の代わりに使う。このプロセスで、この呼び出し以降にエラーが起きたら、指定されたメソッドを実行する。
 // "" を渡すと指定を取り消し、ログ収集コンポーネントの通常のエラー処理（ダイアログ）に戻る。
 // 指定されている間に起きたエラーは、ダイアログを出さずに処理を続け、指定されたメソッドを実行する（エラーの回収は通常どおり行う）。
@@ -8,4 +8,4 @@
 
 ELC_TrapVars
 ELC_trapMethod:=$method
-ELC_inTrap:=False  // 念のため、実行中の目印も消す
+ELC_inTrap:=False:C215  // 念のため、実行中の目印も消す

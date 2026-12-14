@@ -76,7 +76,7 @@ Else
 	End if 
 	METHOD SET CODE:C1194("[databaseMethod]/onStartup"; $code; *)
 	
-	// 3. ON ERR CALL を使っている箇所を探す
+	// 3. ON ERR CALL を使っている箇所を探す（コメントの中は除く）
 	METHOD GET PATHS:C1163(Path all objects:K72:16; $paths; *)
 	$oldHandler:=(Find in array:C230($paths; "SEC_HostErrorHandler")>0)  // 旧版（SyntaxErrorCollector）が作ったメソッド
 	METHOD GET CODE:C1190($paths; $codes; 0; *)
@@ -86,10 +86,11 @@ Else
 			: ($paths{$i}="ELC_HostErrorHandler")
 			: ($paths{$i}="SEC_HostErrorHandler")
 			: ($paths{$i}="[databaseMethod]/onStartup")
-				If (Position:C15("ON ERR CALL"; ELC_StripBlock($codes{$i}))>0)
+				If (Position:C15("ON ERR CALL"; ELC_StripComments(ELC_StripBlock($codes{$i})))>0)
 					$found.push($paths{$i})
 				End if 
-			: (Position:C15("ON ERR CALL"; $codes{$i})>0)
+			: (Position:C15("ON ERR CALL"; $codes{$i})=0)  // 先に絞り込む（コメントを取り除く処理は時間がかかるため）
+			: (Position:C15("ON ERR CALL"; ELC_StripComments($codes{$i}))>0)  // コメントアウトした箇所は数えない
 				$found.push($paths{$i})
 		End case 
 	End for 

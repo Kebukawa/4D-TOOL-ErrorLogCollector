@@ -1,5 +1,11 @@
 # 変更履歴
 
+## 0.3.1
+
+- バージョン番号を 0.3.1 に変更
+- 管理画面: 右上にコンポーネントのバージョン番号（`ELC_Version`）を表示するようにした（フォーム `ELC_Admin` の `tVersion`、`ELC_AdminProcess` で `Form.version` を設定）
+- 修正: `ELC_Install` で `ON ERR CALL` を使っている箇所を一覧にするとき、コメントアウトした `ON ERR CALL` も数えていた。`ELC_Srv_InstallCode` で、コメント（`//` から行末まで、`/* 〜 */`。文字列の中の `//` は除く）を取り除いてから探すようにした（メソッド `ELC_StripComments` を追加）
+
 ## 0.3.0
 
 - バージョン番号を 0.3.0 に変更
