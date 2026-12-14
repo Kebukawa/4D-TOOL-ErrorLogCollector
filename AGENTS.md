@@ -52,6 +52,7 @@
 ## 変更の記録
 
 - 変更を行ったら、[`CHANGELOG.md`](CHANGELOG.md) の **いちばん新しい節**（先頭の節）に記録すること（コード、フォーム、スクリプト、ドキュメントの変更を含む）。
+  - コンパイル・ビルドができなくなる不具合の修正は、共有メソッドかどうかに関わらず必ず記録する。項目に「ビルドできなかった」ことを明記し、エラーの内容（メソッド名と 4D のエラーメッセージ）を書く。
 - メソッドを作成・更新したら、対応するメソッドのドキュメント（[`ErrorLogCollector.4dbase/Project/Documentation/Methods/`](ErrorLogCollector.4dbase/Project/Documentation/Methods/) の `<メソッド名>.md`）も作成・更新すること。既存のドキュメントの書式（先頭のコメント、構文、引数の表、説明、例、関連）に合わせる。
   - ドキュメントが必要なのは、共有メソッド（属性が `"shared":true`）だけ。共有されていない内部メソッドのドキュメントは不要。
 - バージョン番号を上げるときは、`ELC_Version`、[`CHANGELOG.md`](CHANGELOG.md) の節、Git のタグをそろえる（[DEVELOPMENT.md](DEVELOPMENT.md) を参照）。

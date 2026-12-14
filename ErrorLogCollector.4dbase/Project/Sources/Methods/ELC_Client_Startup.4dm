@@ -10,6 +10,7 @@ var $logs; $pendingRoot; $batch : 4D:C1709.Folder
 var $marker; $file : 4D:C1709.File
 var $active; $empty : Collection
 var $hello; $needed; $ship; $final : Object
+var $process : Integer
 
 $sessionId:=Generate UUID:C1066
 Use (Storage:C1525)
@@ -110,4 +111,4 @@ Use (Storage:C1525.ELC)
 	Storage:C1525.ELC.startedAt:=ELC_Now
 	Storage:C1525.ELC.logsFolder:=$logs.platformPath
 End use 
-New process:C317("ELC_Ticker"; 0; "$ELC_Ticker")
+$process:=New process:C317("ELC_Ticker"; 0; "$ELC_Ticker")
