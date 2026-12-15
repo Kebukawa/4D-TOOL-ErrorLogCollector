@@ -4,7 +4,7 @@
 
 `ON ERR CALL` でエラーを受け止めている箇所でも、代わりに [`ELC_OnErrCall`](#on-err-call-の代わりに-elc_onerrcall) を使えば、独自のエラー処理を動かしたまま、エラーを回収できます。
 
-- 対象: 4D 20.x と 21.x（インタープリターで動くデータベース）
+- 対象: 4D 20.x と 21.x（インタープリターで動くデータベース。プロジェクトデータベースとバイナリーデータベースのどちらにも対応）
 - 配布: **ソースのまま**（コンパイルしない）
 - 略称: ELC（メソッド名などの接頭辞 `ELC_`）
 
@@ -74,7 +74,7 @@ ELC_OnErrCall("")            // 取り消す（通常のエラーダイアログ
 
 使い方と細かい動きは、[ELC_OnErrCall の説明](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OnErrCall.md)を参照してください（今の指定を取り出す [ELC_MethodCalledOnError](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_MethodCalledOnError.md) もあります）。
 
-**注意**: 以前の版でインストール済みの対象データベースでは、`ELC_Install` を実行し直して、エラー処理メソッド `ELC_HostErrorHandler` を作り直してください。
+**注意**: 以前の版でインストール済みの対象データベースでは、`ELC_Install` を実行し直して、エラー処理メソッド `ELC_HostErrorHandler` を作り直してください。実行し直す前に、[INSTALL.md の「インストールの前に必ず読むこと」](INSTALL.md#インストールの前に必ず読むこと共通)を読んでください。
 
 ## リポジトリの構成
 
@@ -87,107 +87,32 @@ ELC_OnErrCall("")            // 取り消す（通常のエラーダイアログ
 ├── Scripts/
 │   ├── copy-to-testhost.sh / .bat   コンポーネントのソースを ELCTestHost/Components にコピーしてそろえる
 │   └── make-release-zip.sh / .bat   リリース用の ZIP（build/4D-TOOL-ErrorLogCollector.zip）を作る
-├── DEVELOPMENT.md               開発のルールとリリースの手順
+├── README.md                    概要と使い方
+├── INSTALL.md                   インストール・入れ替え・取り外しの手順
+├── TESTING.md                   テストの手順
 ├── CHANGELOG.md
 └── LICENSE
 ```
 
-## 対象データベースへのインストール
+## インストール
 
-### 4D 20.x
+手順は [INSTALL.md](INSTALL.md) にまとめています。**対象データベースがプロジェクトデータベースかバイナリーデータベースかで、注意することが違います。** インストールの前に、INSTALL.md の「インストールの前に必ず読むこと」を必ず読んでください。
 
-1. GitHub のリリースから `4D-TOOL-ErrorLogCollector.zip` をダウンロードして展開します（またはリポジトリの `ErrorLogCollector.4dbase` を使います）。
-2. `ErrorLogCollector.4dbase` フォルダを、対象データベースの `Components` フォルダ（`Project` フォルダと同じ階層）に置きます。
-3. 対象データベースをインタープリターで開き、メソッド実行ダイアログから [`ELC_Install`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_Install.md) を実行します。リモートクライアントから実行してもかまいません（コードの書き換えはサーバー上で行います）。
-   - メソッド `ELC_HostErrorHandler` が作られます。
-   - On Startup の先頭に、目印のコメントで囲んだ数行が挿入されます（何度実行しても重複しません）。
-   - 対象データベースのコードで `ON ERR CALL` を使っている箇所が一覧で表示されます。そこでローカルのエラー処理が有効な間は、エラーはこのコンポーネントに届きません（[`ELC_OnErrCall`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OnErrCall.md) への置き換えを検討してください。[「ON ERR CALL の代わりに ELC_OnErrCall」](#on-err-call-の代わりに-elc_onerrcall)を参照）。
-4. クライアントを接続し直すと、そのクライアントでログの記録と回収が始まります。
-   - 4D Server の再起動が必要なのは、コンポーネントを新しく置いたときと、入れ替えたときです（手順2のあとに再起動していれば、インストール後の再起動は不要です）。
-   - リモートクライアントには、サーバーからコンポーネントが自動で配られます。
-   - リモートクライアントのコードエディタは、接続したときに受け取ったプロジェクトを表示します。インストールで書き換わった On Startup は、接続し直すまで古い内容で表示されます。
+- [インストールの前に必ず読むこと（ELC_Install が書き換えるもの）](INSTALL.md#インストールの前に必ず読むこと共通)
+- [プロジェクトデータベースへのインストール](INSTALL.md#プロジェクトデータベースへのインストール)
+- [バイナリーデータベースへのインストール](INSTALL.md#バイナリーデータベースへのインストール)
+- [取り外し](INSTALL.md#取り外し)・[旧版（SyntaxErrorCollector）からの移行](INSTALL.md#旧版syntaxerrorcollectorからの移行)
+- [コンポーネントの入れ替え](INSTALL.md#コンポーネントの入れ替え)
 
-### 4D 21.x
+管理画面は、管理用のクライアントで、メソッド実行ダイアログから [`ELC_OpenAdmin`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OpenAdmin.md) を実行して表示します。
 
-20.x と同じく `Components` フォルダに置く方法をおすすめします。
+## テスト
 
-`dependencies.json` で GitHub から読み込むこともできますが、その場合は 4D 自身が GitHub にアクセスします。使う場合は、バージョンを固定し（例 `"version": "0.2.0"`）、プロジェクトの依存関係の設定で「自動アップデート」をオフにしてください。
-
-### 管理画面
-
-管理用のクライアントで、メソッド実行ダイアログから [`ELC_OpenAdmin`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OpenAdmin.md) を実行します。対象データベースに管理用のメソッドやメニューを追加する必要はありません。
-
-### 取り外し
-
-[`ELC_Uninstall`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_Uninstall.md) を実行し、再起動してから、メソッド `ELC_HostErrorHandler` とコンポーネントを削除します。
-
-### 旧版（SyntaxErrorCollector）からの移行
-
-- `ELC_Install` は、旧版が On Startup に挿入したブロックも取り除きます。
-- 旧版のメソッド `SEC_HostErrorHandler` は自動では消せないので、手で削除してください（インストール時に知らせます）。
-- 旧版のコンポーネント `SyntaxErrorCollector.4dbase` は、`Components` から取り除いてください。
-- クライアントの Logs フォルダに残った旧版の作業ファイル（`SEC_Pending`、`SEC_session.txt`）は、起動時に自動で片付けます。
-- サーバー側の旧版の保存先 `SyntaxErrorCollector/` は引き継ぎません。必要なら手で保管してください。
-
-## コンポーネントの入れ替え
-
-新しい版のコンポーネントに入れ替える手順です。自動アップデートはしないので、手作業で行います。
-
-### 入れ替えても引き継がれるもの
-
-- サーバー側の保存先 `<対象データベースのフォルダ>/ErrorLogCollector/`（設定、クライアントの一覧、回収したログ）は、コンポーネントの外にあるので、そのまま引き継がれます。
-- 対象データベースのメソッド `ELC_HostErrorHandler` と、On Startup に挿入したブロックも残ります。
-
-### 4D 20.x
-
-1. 新しい版の `4D-TOOL-ErrorLogCollector.zip` を展開し、ZIP の中の `CHANGELOG.md` で変更点を確かめます（リポジトリの[最新の変更履歴](CHANGELOG.md)でも確かめられます）。**「[`ELC_Install`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_Install.md) を実行し直す」と書かれた変更があれば、手順5が必要です。** 今の版のバージョン番号は、メソッド実行ダイアログから [`ELC_Version`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_Version.md) を実行すると分かります。
-2. 4D Server を終了します（クライアントもすべて切断されます）。
-3. 対象データベースの `Components` フォルダにある `ErrorLogCollector.4dbase` を、`Components` の**外**に移して残しておきます（元に戻すときに使います）。`Components` の中に名前を変えて残すと、同じコンポーネントが2つ読み込まれてしまうので避けてください。
-4. 新しい `ErrorLogCollector.4dbase` フォルダを `Components` に置き、4D Server を起動します。
-   - コンポーネントは起動時に読み込まれるので、入れ替えたあとは必ず再起動が必要です。
-   - リモートクライアントには、接続したときにサーバーから新しいコンポーネントが配られます。クライアント側で入れ替える作業はありません。
-5. （必要なときだけ）対象データベースをインタープリターで開いた状態で、メソッド実行ダイアログから `ELC_Install` を実行します。
-   - `ELC_HostErrorHandler` が新しい版の内容で作り直されます。On Startup のブロックは重複しません。
-   - 実行し直すべきか迷ったときは、実行してかまいません（何度実行しても結果は同じです）。
-6. クライアントを接続し直し、`ELC_Version` で新しいバージョン番号が返ることと、管理画面（[`ELC_OpenAdmin`](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OpenAdmin.md)）で回収が続いていることを確かめます。
-
-### 4D 21.x
-
-- `Components` フォルダに置いている場合は、20.x と同じ手順です。
-- `dependencies.json` で読み込んでいる場合は、固定しているバージョン（例 `"version": "0.2.0"`）を新しい版に書き換えてから、4D Server を再起動します。手順1と手順5は 20.x と同じです。
-
-### 元に戻す
-
-4D Server を終了し、`Components` の `ErrorLogCollector.4dbase` を手順3で残しておいた古い版に戻してから、起動します。手順5で `ELC_Install` を実行していた場合は、古い版でももう一度 `ELC_Install` を実行して、`ELC_HostErrorHandler` を古い版の内容に戻してください。
-
-## テストの手順
-
-テスト用の対象データベース `ELCTestHost` には、`Components` にコンポーネントが入った状態で保存してあります（インストールメソッドは未実行）。4D 20.x でも 21.x でも、そのまま開けばすぐに試せます。
-
-1. `ELCTestHost/Project/ELCTestHost.4DProject` を 4D Server（またはスタンドアロンの4D）で開きます。起動するとテスト用ダイアログが表示されます。
-2. テスト用ダイアログの「インストール」を押し、クライアントを接続し直します（スタンドアロンの4Dなら再起動します）。
-3. ダイアログのボタンでエラーを起こし、管理画面で回収されたことを確かめます。
-
-テスト用ダイアログには、インストール／アンインストール、Logs フォルダの表示、管理画面の表示、エラーを起こすボタンがあります。
-
-テストが終わったら、インストールで変わったファイル（`ELCTestHost/Project/Sources/Methods/ELC_HostErrorHandler.4dm` と On Startup）はコミットせず、元に戻してください。
-
-確認すること:
-
-| 確かめること | 方法 |
-|---|---|
-| エラーが回収されるか | 「未定義のインタープロセス変数を参照する」を押し、管理画面と `ELCTestHost/ErrorLogCollector/collected/` を見る |
-| IP が取れるか | クライアント/サーバーで実行し、回収フォルダ名の末尾と管理画面の IP を見る |
-| 間引きしないか | 「同じエラーを3回続けて起こす」で、回収フォルダが3つできるか |
-| ローカルのエラー処理がある場所では届かないか | 「ローカルのエラー処理の中でエラー」で、回収フォルダが増えないか |
-| [ELC_OnErrCall](ErrorLogCollector.4dbase/Project/Documentation/Methods/ELC_OnErrCall.md) の区間の中のエラー | 「区間の中でエラー」で、ダイアログが出ずに処理が続き、表示された実行回数が 1、回収フォルダが1つ増えるか |
-| ELC_OnErrCall で指定したメソッドの中のエラー | 「指定したメソッドの中でエラー」で、ダイアログが1回だけ出るか。「続行」で処理が続くか。「中断」のあとに「区間の中でエラー」を押して、指定が残っている旨の表示が出ず、実行回数が 1 になるか |
-| デバッグログが 10MB で分割され、すべて送られるか | デバッグ対象のマシンで「デバッグログを大量に出す」を数回実行する |
-| 終了に時間がかからないか | デバッグ対象のマシンで、送信中に4Dを終了する |
+テスト用の対象データベース `ELCTestHost` を使ったテストの手順は [TESTING.md](TESTING.md) にまとめています。
 
 ## 開発とリリース
 
-開発のルールとリリースの手順は [DEVELOPMENT.md](DEVELOPMENT.md) にまとめています。
+変更点は [CHANGELOG.md](CHANGELOG.md) にまとめています。
 
 ### AI の使用について
 

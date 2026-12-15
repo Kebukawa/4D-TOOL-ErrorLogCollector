@@ -1,6 +1,6 @@
 # 開発とリリース
 
-ログ収集コンポーネント（ErrorLogCollector）を開発・リリースする人向けのドキュメントです。使い方とインストールの手順は [README.md](README.md) を参照してください。
+ログ収集コンポーネント（ErrorLogCollector）を開発・リリースする人向けのドキュメントです。使い方は [README.md](README.md)、インストールの手順は [INSTALL.md](INSTALL.md)、テストの手順は [TESTING.md](TESTING.md) を参照してください。
 
 ## 開発のルール
 
@@ -16,7 +16,7 @@
     2. メソッドエディターのウィンドウをすべて閉じてから、開発用メソッド `__ResaveAllMethods` を実行する。すべてのメソッド（フォームメソッド・オブジェクトメソッドを含む）を `METHOD GET CODE` / `METHOD SET CODE` で保存し直し、結果をアラートとクリップボードに出す。設定がオフのときは何もしない。`__ResaveAllMethods` 自身とエラー処理の `__ResaveAllMethods_Err` は対象外なので、この 2 つは手で開いて保存し直す。
     3. `Scripts/check-tokens.sh` で、トークンのないコマンドが残っていないことを確かめる。
 - コードを直したら、4D 20.x と 21.x の両方で構文チェックを行います。
-- 変更を行ったら、[`CHANGELOG.md`](CHANGELOG.md) の現在のバージョン（0.3.2）の節に記録します。
+- 変更を行ったら、[`CHANGELOG.md`](CHANGELOG.md) の現在のバージョン（0.3.3）の節に記録します。
 - **コンポーネントのソースを直したら、`Scripts/copy-to-testhost.sh`（Windows は `.bat`）で `ELCTestHost/Components` をそろえ、ソースとコピーを一緒にコミットします。** テスト用の対象データベースは `Components` のコピーを読み込むので、そろえないと古いコードで動きます。
 
 ## リリースの手順

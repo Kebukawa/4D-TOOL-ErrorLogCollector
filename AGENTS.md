@@ -1,6 +1,6 @@
 # AGENTS.md
 
-このリポジトリで作業するエージェント向けの指示です。仕様と使い方は [README.md](README.md)、開発のルールとリリースの手順は [DEVELOPMENT.md](DEVELOPMENT.md) を参照してください。
+このリポジトリで作業するエージェント向けの指示です。仕様と使い方は [README.md](README.md)、インストールの手順は [INSTALL.md](INSTALL.md)、テストの手順は [TESTING.md](TESTING.md)、開発のルールとリリースの手順は `DEVELOPMENT.md`（公開リポジトリには含めず、開発者の手元にだけある）を参照してください。
 
 ## git の操作
 
@@ -55,7 +55,7 @@
   - コンパイル・ビルドができなくなる不具合の修正は、共有メソッドかどうかに関わらず必ず記録する。項目に「ビルドできなかった」ことを明記し、エラーの内容（メソッド名と 4D のエラーメッセージ）を書く。
 - メソッドを作成・更新したら、対応するメソッドのドキュメント（[`ErrorLogCollector.4dbase/Project/Documentation/Methods/`](ErrorLogCollector.4dbase/Project/Documentation/Methods/) の `<メソッド名>.md`）も作成・更新すること。既存のドキュメントの書式（先頭のコメント、構文、引数の表、説明、例、関連）に合わせる。
   - ドキュメントが必要なのは、共有メソッド（属性が `"shared":true`）だけ。共有されていない内部メソッドのドキュメントは不要。
-- バージョン番号を上げるときは、`ELC_Version`、[`CHANGELOG.md`](CHANGELOG.md) の節、Git のタグをそろえる（[DEVELOPMENT.md](DEVELOPMENT.md) を参照）。
+- バージョン番号を上げるときは、`ELC_Version`、[`CHANGELOG.md`](CHANGELOG.md) の節、Git のタグをそろえる（手元の `DEVELOPMENT.md` を参照）。
 
 ## 実装上の注意
 
